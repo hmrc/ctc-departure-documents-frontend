@@ -69,7 +69,7 @@ class DocumentDomainSpec
           )
         }
 
-        "when we have redirected from items and added a mandatory previous item level document type" in {
+        "when we have redirected from items and added a mandatory previous item level document type" in
           forAll(arbitrary[CustomsOffice](arbitraryGbCustomsOffice), arbitrary[Document](arbitraryPreviousDocument)) {
             (customsOffice, document) =>
               val userAnswers = emptyUserAnswers
@@ -86,7 +86,6 @@ class DocumentDomainSpec
                 DocumentReferenceNumberPage(index)
               )
           }
-        }
 
         "when index is 0" - {
           val index = Index(0)
@@ -193,13 +192,11 @@ class DocumentDomainSpec
           result mustEqual "Previous - (N270) Delivery note"
         }
 
-        "when neither document type nor ref. number defined" in {
-          forAll(arbitrary[Index]) {
-            index =>
-              val result = DocumentDomain.asString(index, None, None)
-              result mustEqual s"${index.display}"
+        "when neither document type nor ref. number defined" in
+          forAll(arbitrary[Index]) { index =>
+            val result = DocumentDomain.asString(index, None, None)
+            result mustEqual s"${index.display}"
           }
-        }
       }
     }
   }
@@ -208,7 +205,7 @@ class DocumentDomainSpec
     val documentGen = arbitrary[Document](arbitrarySupportDocument)
 
     "can be read from user answers" - {
-      "when line item number defined" in {
+      "when line item number defined" in
         forAll(documentGen, arbitrary[Boolean], nonEmptyString, positiveInts, nonEmptyString) {
           (document, attachToAllItems, referenceNumber, lineItemNumber, additionalInformation) =>
             val userAnswers = emptyUserAnswers
@@ -226,7 +223,8 @@ class DocumentDomainSpec
               additionalInformation = Some(additionalInformation)
             )(index)
 
-            val result = SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+            val result =
+              SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
             result.value.value mustEqual expectedResult
             result.value.pages mustEqual Seq(
@@ -238,9 +236,8 @@ class DocumentDomainSpec
               DocumentSection(index)
             )
         }
-      }
 
-      "when line item number is undefined" in {
+      "when line item number is undefined" in
         forAll(documentGen, arbitrary[Boolean], nonEmptyString, nonEmptyString) {
           (document, attachToAllItems, referenceNumber, additionalInformation) =>
             val userAnswers = emptyUserAnswers
@@ -257,7 +254,8 @@ class DocumentDomainSpec
               additionalInformation = Some(additionalInformation)
             )(index)
 
-            val result = SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+            val result =
+              SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
             result.value.value mustEqual expectedResult
             result.value.pages mustEqual Seq(
@@ -268,123 +266,116 @@ class DocumentDomainSpec
               DocumentSection(index)
             )
         }
-      }
 
-      "when additional information is undefined" in {
-        forAll(documentGen, arbitrary[Boolean], nonEmptyString) {
-          (document, attachToAllItems, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
-              .setValue(AddLineItemNumberYesNoPage(index), false)
-              .setValue(AddAdditionalInformationYesNoPage(index), false)
+      "when additional information is undefined" in
+        forAll(documentGen, arbitrary[Boolean], nonEmptyString) { (document, attachToAllItems, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+            .setValue(AddLineItemNumberYesNoPage(index), false)
+            .setValue(AddAdditionalInformationYesNoPage(index), false)
 
-            val expectedResult = SupportDocumentDomain(
-              document = document,
-              attachToAllItems = attachToAllItems,
-              referenceNumber = referenceNumber,
-              lineItemNumber = None,
-              additionalInformation = None
-            )(index)
+          val expectedResult = SupportDocumentDomain(
+            document = document,
+            attachToAllItems = attachToAllItems,
+            referenceNumber = referenceNumber,
+            lineItemNumber = None,
+            additionalInformation = None
+          )(index)
 
-            val result = SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+          val result =
+            SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddLineItemNumberYesNoPage(index),
-              AddAdditionalInformationYesNoPage(index),
-              DocumentSection(index)
-            )
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index),
+            AddLineItemNumberYesNoPage(index),
+            AddAdditionalInformationYesNoPage(index),
+            DocumentSection(index)
+          )
         }
-      }
     }
 
     "can not be read from user answers" - {
-      "when reference number is unanswered" in {
-        forAll(documentGen, arbitrary[Boolean]) {
-          (document, attachToAllItems) =>
-            val userAnswers = emptyUserAnswers
+      "when reference number is unanswered" in
+        forAll(documentGen, arbitrary[Boolean]) { (document, attachToAllItems) =>
+          val userAnswers = emptyUserAnswers
 
-            val result = SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+          val result =
+            SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
-            result.left.value.page mustEqual DocumentReferenceNumberPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index)
-            )
+          result.left.value.page mustEqual DocumentReferenceNumberPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index)
+          )
         }
-      }
 
-      "when add line item number yes/no is unanswered" in {
-        forAll(documentGen, arbitrary[Boolean], nonEmptyString) {
-          (document, attachToAllItems, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+      "when add line item number yes/no is unanswered" in
+        forAll(documentGen, arbitrary[Boolean], nonEmptyString) { (document, attachToAllItems, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
 
-            val result = SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+          val result =
+            SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
-            result.left.value.page mustEqual AddLineItemNumberYesNoPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddLineItemNumberYesNoPage(index)
-            )
+          result.left.value.page mustEqual AddLineItemNumberYesNoPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index),
+            AddLineItemNumberYesNoPage(index)
+          )
         }
-      }
 
-      "when line item number is unanswered" in {
-        forAll(documentGen, arbitrary[Boolean], nonEmptyString) {
-          (document, attachToAllItems, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
-              .setValue(AddLineItemNumberYesNoPage(index), true)
+      "when line item number is unanswered" in
+        forAll(documentGen, arbitrary[Boolean], nonEmptyString) { (document, attachToAllItems, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+            .setValue(AddLineItemNumberYesNoPage(index), true)
 
-            val result = SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+          val result =
+            SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
-            result.left.value.page mustEqual LineItemNumberPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddLineItemNumberYesNoPage(index),
-              LineItemNumberPage(index)
-            )
+          result.left.value.page mustEqual LineItemNumberPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index),
+            AddLineItemNumberYesNoPage(index),
+            LineItemNumberPage(index)
+          )
         }
-      }
 
-      "when additional information yes/no is unanswered" in {
-        forAll(documentGen, arbitrary[Boolean], nonEmptyString) {
-          (document, attachToAllItems, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
-              .setValue(AddLineItemNumberYesNoPage(index), false)
+      "when additional information yes/no is unanswered" in
+        forAll(documentGen, arbitrary[Boolean], nonEmptyString) { (document, attachToAllItems, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+            .setValue(AddLineItemNumberYesNoPage(index), false)
 
-            val result = SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+          val result =
+            SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
-            result.left.value.page mustEqual AddAdditionalInformationYesNoPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddLineItemNumberYesNoPage(index),
-              AddAdditionalInformationYesNoPage(index)
-            )
+          result.left.value.page mustEqual AddAdditionalInformationYesNoPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index),
+            AddLineItemNumberYesNoPage(index),
+            AddAdditionalInformationYesNoPage(index)
+          )
         }
-      }
 
-      "when additional information is unanswered" in {
-        forAll(documentGen, arbitrary[Boolean], nonEmptyString) {
-          (document, attachToAllItems, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
-              .setValue(AddLineItemNumberYesNoPage(index), false)
-              .setValue(AddAdditionalInformationYesNoPage(index), true)
+      "when additional information is unanswered" in
+        forAll(documentGen, arbitrary[Boolean], nonEmptyString) { (document, attachToAllItems, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+            .setValue(AddLineItemNumberYesNoPage(index), false)
+            .setValue(AddAdditionalInformationYesNoPage(index), true)
 
-            val result = SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+          val result =
+            SupportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
-            result.left.value.page mustEqual AdditionalInformationPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddLineItemNumberYesNoPage(index),
-              AddAdditionalInformationYesNoPage(index),
-              AdditionalInformationPage(index)
-            )
+          result.left.value.page mustEqual AdditionalInformationPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index),
+            AddLineItemNumberYesNoPage(index),
+            AddAdditionalInformationYesNoPage(index),
+            AdditionalInformationPage(index)
+          )
         }
-      }
     }
   }
 
@@ -392,203 +383,190 @@ class DocumentDomainSpec
     val documentGen = arbitrary[Document](arbitraryTransportDocument)
 
     "can be read from user answers" - {
-      "when all questions answered" in {
-        forAll(documentGen, arbitrary[Boolean], nonEmptyString) {
-          (document, attachToAllItems, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+      "when all questions answered" in
+        forAll(documentGen, arbitrary[Boolean], nonEmptyString) { (document, attachToAllItems, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
 
-            val expectedResult = TransportDocumentDomain(
-              attachToAllItems = attachToAllItems,
-              document = document,
-              referenceNumber = referenceNumber
-            )(index)
+          val expectedResult = TransportDocumentDomain(
+            attachToAllItems = attachToAllItems,
+            document = document,
+            referenceNumber = referenceNumber
+          )(index)
 
-            val result = TransportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+          val result =
+            TransportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              DocumentSection(index)
-            )
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index),
+            DocumentSection(index)
+          )
         }
-      }
     }
 
     "can not be read from user answers" - {
-      "when reference number is unanswered" in {
-        forAll(documentGen, arbitrary[Boolean]) {
-          (document, attachToAllItems) =>
-            val userAnswers = emptyUserAnswers
+      "when reference number is unanswered" in
+        forAll(documentGen, arbitrary[Boolean]) { (document, attachToAllItems) =>
+          val userAnswers = emptyUserAnswers
 
-            val result = TransportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
+          val result =
+            TransportDocumentDomain.userAnswersReader(index, attachToAllItems, document).apply(Nil).run(userAnswers)
 
-            result.left.value.page mustEqual DocumentReferenceNumberPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index)
-            )
+          result.left.value.page mustEqual DocumentReferenceNumberPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index)
+          )
         }
-      }
     }
   }
 
   "PreviousDocumentItemLevelDomain userAnswersReader" - {
     val documentGen = arbitrary[Document](arbitraryPreviousDocument)
 
-    "can be read from user answers" in {
-      forAll(documentGen, nonEmptyString, arbitrary[BigDecimal]) {
-        (document, referenceInformation, quantity) =>
-          val userAnswers = emptyUserAnswers
-            .setValue(DocumentReferenceNumberPage(index), referenceInformation)
-            .setValue(AddAdditionalInformationYesNoPage(index), true)
-            .setValue(AdditionalInformationPage(index), referenceInformation)
+    "can be read from user answers" in
+      forAll(documentGen, nonEmptyString, arbitrary[BigDecimal]) { (document, referenceInformation, quantity) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(DocumentReferenceNumberPage(index), referenceInformation)
+          .setValue(AddAdditionalInformationYesNoPage(index), true)
+          .setValue(AdditionalInformationPage(index), referenceInformation)
 
-          val expectedResult = PreviousDocumentItemLevelDomain(
-            document = document,
-            referenceNumber = referenceInformation,
-            additionalInformation = Some(referenceInformation)
-          )(index)
+        val expectedResult = PreviousDocumentItemLevelDomain(
+          document = document,
+          referenceNumber = referenceInformation,
+          additionalInformation = Some(referenceInformation)
+        )(index)
+
+        val result = PreviousDocumentItemLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
+
+        result.value.value mustEqual expectedResult
+        result.value.pages mustEqual Seq(
+          DocumentReferenceNumberPage(index),
+          AddAdditionalInformationYesNoPage(index),
+          AdditionalInformationPage(index),
+          DocumentSection(index)
+        )
+      }
+
+    "can not be read from user answers" - {
+      "when reference number is unanswered" in
+        forAll(documentGen) { document =>
+          val userAnswers = emptyUserAnswers
 
           val result = PreviousDocumentItemLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
 
-          result.value.value mustEqual expectedResult
-          result.value.pages mustEqual Seq(
+          result.left.value.page mustEqual DocumentReferenceNumberPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index)
+          )
+        }
+
+      "when additional information yes/no is unanswered" in
+        forAll(documentGen, nonEmptyString) { (document, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+
+          val result = PreviousDocumentItemLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
+
+          result.left.value.page mustEqual AddAdditionalInformationYesNoPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index),
+            AddAdditionalInformationYesNoPage(index)
+          )
+        }
+
+      "when additional information is unanswered" in
+        forAll(documentGen, nonEmptyString) { (document, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+            .setValue(AddAdditionalInformationYesNoPage(index), true)
+
+          val result = PreviousDocumentItemLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
+
+          result.left.value.page mustEqual AdditionalInformationPage(index)
+          result.left.value.pages mustEqual Seq(
             DocumentReferenceNumberPage(index),
             AddAdditionalInformationYesNoPage(index),
-            AdditionalInformationPage(index),
-            DocumentSection(index)
+            AdditionalInformationPage(index)
           )
-      }
-    }
-
-    "can not be read from user answers" - {
-      "when reference number is unanswered" in {
-        forAll(documentGen) {
-          document =>
-            val userAnswers = emptyUserAnswers
-
-            val result = PreviousDocumentItemLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
-
-            result.left.value.page mustEqual DocumentReferenceNumberPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index)
-            )
         }
-      }
-
-      "when additional information yes/no is unanswered" in {
-        forAll(documentGen, nonEmptyString) {
-          (document, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
-
-            val result = PreviousDocumentItemLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
-
-            result.left.value.page mustEqual AddAdditionalInformationYesNoPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddAdditionalInformationYesNoPage(index)
-            )
-        }
-      }
-
-      "when additional information is unanswered" in {
-        forAll(documentGen, nonEmptyString) {
-          (document, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
-              .setValue(AddAdditionalInformationYesNoPage(index), true)
-
-            val result = PreviousDocumentItemLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
-
-            result.left.value.page mustEqual AdditionalInformationPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddAdditionalInformationYesNoPage(index),
-              AdditionalInformationPage(index)
-            )
-        }
-      }
     }
   }
 
   "PreviousDocumentConsignmentLevelDomain userAnswersReader" - {
     val documentGen = arbitrary[Document](arbitraryPreviousDocument)
 
-    "can be read from user answers" in {
-      forAll(documentGen, nonEmptyString, nonEmptyString) {
-        (document, referenceNumber, additionalInformation) =>
+    "can be read from user answers" in
+      forAll(documentGen, nonEmptyString, nonEmptyString) { (document, referenceNumber, additionalInformation) =>
+        val userAnswers = emptyUserAnswers
+          .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+          .setValue(AddAdditionalInformationYesNoPage(index), true)
+          .setValue(AdditionalInformationPage(index), additionalInformation)
+
+        val expectedResult = PreviousDocumentConsignmentLevelDomain(
+          document = document,
+          referenceNumber = referenceNumber,
+          additionalInformation = Some(additionalInformation)
+        )(index)
+
+        val result =
+          PreviousDocumentConsignmentLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
+
+        result.value.value mustEqual expectedResult
+        result.value.pages mustEqual Seq(
+          DocumentReferenceNumberPage(index),
+          AddAdditionalInformationYesNoPage(index),
+          AdditionalInformationPage(index),
+          DocumentSection(index)
+        )
+      }
+
+    "can not be read from user answers" - {
+      "when reference number is unanswered" in
+        forAll(documentGen) { document =>
+          val userAnswers = emptyUserAnswers
+
+          val result =
+            PreviousDocumentConsignmentLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
+
+          result.left.value.page mustEqual DocumentReferenceNumberPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index)
+          )
+        }
+
+      "when additional information yes/no is unanswered" in
+        forAll(documentGen, nonEmptyString) { (document, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentReferenceNumberPage(index), referenceNumber)
+
+          val result =
+            PreviousDocumentConsignmentLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
+
+          result.left.value.page mustEqual AddAdditionalInformationYesNoPage(index)
+          result.left.value.pages mustEqual Seq(
+            DocumentReferenceNumberPage(index),
+            AddAdditionalInformationYesNoPage(index)
+          )
+        }
+
+      "when additional information is unanswered" in
+        forAll(documentGen, nonEmptyString) { (document, referenceNumber) =>
           val userAnswers = emptyUserAnswers
             .setValue(DocumentReferenceNumberPage(index), referenceNumber)
             .setValue(AddAdditionalInformationYesNoPage(index), true)
-            .setValue(AdditionalInformationPage(index), additionalInformation)
 
-          val expectedResult = PreviousDocumentConsignmentLevelDomain(
-            document = document,
-            referenceNumber = referenceNumber,
-            additionalInformation = Some(additionalInformation)
-          )(index)
+          val result =
+            PreviousDocumentConsignmentLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
 
-          val result = PreviousDocumentConsignmentLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
-
-          result.value.value mustEqual expectedResult
-          result.value.pages mustEqual Seq(
+          result.left.value.page mustEqual AdditionalInformationPage(index)
+          result.left.value.pages mustEqual Seq(
             DocumentReferenceNumberPage(index),
             AddAdditionalInformationYesNoPage(index),
-            AdditionalInformationPage(index),
-            DocumentSection(index)
+            AdditionalInformationPage(index)
           )
-      }
-    }
-
-    "can not be read from user answers" - {
-      "when reference number is unanswered" in {
-        forAll(documentGen) {
-          document =>
-            val userAnswers = emptyUserAnswers
-
-            val result = PreviousDocumentConsignmentLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
-
-            result.left.value.page mustEqual DocumentReferenceNumberPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index)
-            )
         }
-      }
-
-      "when additional information yes/no is unanswered" in {
-        forAll(documentGen, nonEmptyString) {
-          (document, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
-
-            val result = PreviousDocumentConsignmentLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
-
-            result.left.value.page mustEqual AddAdditionalInformationYesNoPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddAdditionalInformationYesNoPage(index)
-            )
-        }
-      }
-
-      "when additional information is unanswered" in {
-        forAll(documentGen, nonEmptyString) {
-          (document, referenceNumber) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentReferenceNumberPage(index), referenceNumber)
-              .setValue(AddAdditionalInformationYesNoPage(index), true)
-
-            val result = PreviousDocumentConsignmentLevelDomain.userAnswersReader(index, document).apply(Nil).run(userAnswers)
-
-            result.left.value.page mustEqual AdditionalInformationPage(index)
-            result.left.value.pages mustEqual Seq(
-              DocumentReferenceNumberPage(index),
-              AddAdditionalInformationYesNoPage(index),
-              AdditionalInformationPage(index)
-            )
-        }
-      }
     }
   }
+
 }

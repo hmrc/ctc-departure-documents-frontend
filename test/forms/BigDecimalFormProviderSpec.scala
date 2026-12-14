@@ -33,24 +33,31 @@ class BigDecimalFormProviderSpec extends BigDecimalFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      generatedBigDecimal.toString
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        generatedBigDecimal.toString
+      )
     )
 
-    behave like bigDecimalField(
-      form,
-      fieldName,
-      invalidCharactersError = FormError(fieldName, s"$prefix.error.invalidCharacters"),
-      invalidFormatError = FormError(fieldName, s"$prefix.error.invalidFormat"),
-      invalidValueError = FormError(fieldName, s"$prefix.error.invalidValue")
+    behave.like(
+      bigDecimalField(
+        form,
+        fieldName,
+        invalidCharactersError = FormError(fieldName, s"$prefix.error.invalidCharacters"),
+        invalidFormatError = FormError(fieldName, s"$prefix.error.invalidFormat"),
+        invalidValueError = FormError(fieldName, s"$prefix.error.invalidValue")
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
   }
+
 }

@@ -34,17 +34,17 @@ class RemoveDocumentViewSpec extends YesNoViewBehaviours with Generators {
 
   override val prefix: String = "document.removeDocument"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Documents")
+  behave.like(pageWithSectionCaption("Documents"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithInsetText(document)
+  behave.like(pageWithInsetText(document))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

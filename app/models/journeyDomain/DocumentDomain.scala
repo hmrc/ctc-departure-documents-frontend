@@ -37,7 +37,9 @@ sealed trait DocumentDomain extends JourneyDomainModel {
 
 object DocumentDomain {
 
-  def asString(index: Index, document: Option[Document], referenceNumber: Option[String])(implicit messages: Messages): String =
+  def asString(index: Index, document: Option[Document], referenceNumber: Option[String])(
+      implicit messages: Messages
+  ): String =
     (document, referenceNumber) match {
       case (Some(document), Some(referenceNumber)) => messages("document.label", document.toString, referenceNumber)
       case (Some(document), None)                  => document.toString
@@ -59,25 +61,28 @@ object DocumentDomain {
       UserAnswersReader.readInferred(AttachToAllItemsPage(documentIndex), InferredAttachToAllItemsPage(documentIndex))
     ).to {
       case (true, attachToAllItems) =>
-        PreviousDocumentTypePage(documentIndex).reader.to(PreviousDocumentDomain.userAnswersReader(documentIndex, attachToAllItems, _))
+        PreviousDocumentTypePage(documentIndex).reader.to(
+          PreviousDocumentDomain.userAnswersReader(documentIndex, attachToAllItems, _)
+        )
       case (false, attachToAllItems) =>
-        TypePage(documentIndex).reader.to {
-          document =>
-            document.`type` match {
-              case Support                   => SupportDocumentDomain.userAnswersReader(documentIndex, attachToAllItems, document)
-              case Transport                 => TransportDocumentDomain.userAnswersReader(documentIndex, attachToAllItems, document)
-              case Previous | PreviousExport => PreviousDocumentDomain.userAnswersReader(documentIndex, attachToAllItems, document)
-            }
+        TypePage(documentIndex).reader.to { document =>
+          document.`type` match {
+            case Support   => SupportDocumentDomain.userAnswersReader(documentIndex, attachToAllItems, document)
+            case Transport => TransportDocumentDomain.userAnswersReader(documentIndex, attachToAllItems, document)
+            case Previous | PreviousExport =>
+              PreviousDocumentDomain.userAnswersReader(documentIndex, attachToAllItems, document)
+          }
         }
     }
+
 }
 
 case class SupportDocumentDomain(
-  attachToAllItems: Boolean,
-  document: Document,
-  referenceNumber: String,
-  lineItemNumber: Option[Int],
-  additionalInformation: Option[String]
+    attachToAllItems: Boolean,
+    document: Document,
+    referenceNumber: String,
+    lineItemNumber: Option[Int],
+    additionalInformation: Option[String]
 )(override val index: Index)
     extends DocumentDomain
 
@@ -87,14 +92,17 @@ object SupportDocumentDomain {
     (
       DocumentReferenceNumberPage(index).reader,
       AddLineItemNumberYesNoPage(index).filterOptionalDependent(identity)(LineItemNumberPage(index).reader),
-      AddAdditionalInformationYesNoPage(index).filterOptionalDependent(identity)(AdditionalInformationPage(index).reader)
+      AddAdditionalInformationYesNoPage(index).filterOptionalDependent(identity)(
+        AdditionalInformationPage(index).reader
+      )
     ).map(SupportDocumentDomain.apply(attachToAllItems, document, _, _, _)(index))
+
 }
 
 case class TransportDocumentDomain(
-  attachToAllItems: Boolean,
-  document: Document,
-  referenceNumber: String
+    attachToAllItems: Boolean,
+    document: Document,
+    referenceNumber: String
 )(override val index: Index)
     extends DocumentDomain
 
@@ -102,6 +110,7 @@ object TransportDocumentDomain {
 
   implicit def userAnswersReader(index: Index, attachToAllItems: Boolean, document: Document): Read[DocumentDomain] =
     DocumentReferenceNumberPage(index).reader.map(TransportDocumentDomain.apply(attachToAllItems, document, _)(index))
+
 }
 
 sealed trait PreviousDocumentDomain extends DocumentDomain
@@ -114,12 +123,13 @@ object PreviousDocumentDomain {
     } else {
       PreviousDocumentItemLevelDomain.userAnswersReader(index, document)
     }
+
 }
 
 case class PreviousDocumentItemLevelDomain(
-  document: Document,
-  referenceNumber: String,
-  additionalInformation: Option[String]
+    document: Document,
+    referenceNumber: String,
+    additionalInformation: Option[String]
 )(override val index: Index)
     extends PreviousDocumentDomain {
 
@@ -131,14 +141,17 @@ object PreviousDocumentItemLevelDomain {
   implicit def userAnswersReader(index: Index, document: Document): Read[DocumentDomain] =
     (
       DocumentReferenceNumberPage(index).reader,
-      AddAdditionalInformationYesNoPage(index).filterOptionalDependent(identity)(AdditionalInformationPage(index).reader)
+      AddAdditionalInformationYesNoPage(index).filterOptionalDependent(identity)(
+        AdditionalInformationPage(index).reader
+      )
     ).map(PreviousDocumentItemLevelDomain.apply(document, _, _)(index))
+
 }
 
 case class PreviousDocumentConsignmentLevelDomain(
-  document: Document,
-  referenceNumber: String,
-  additionalInformation: Option[String]
+    document: Document,
+    referenceNumber: String,
+    additionalInformation: Option[String]
 )(override val index: Index)
     extends PreviousDocumentDomain {
 
@@ -150,6 +163,9 @@ object PreviousDocumentConsignmentLevelDomain {
   implicit def userAnswersReader(index: Index, document: Document): Read[DocumentDomain] =
     (
       DocumentReferenceNumberPage(index).reader,
-      AddAdditionalInformationYesNoPage(index).filterOptionalDependent(identity)(AdditionalInformationPage(index).reader)
+      AddAdditionalInformationYesNoPage(index).filterOptionalDependent(identity)(
+        AdditionalInformationPage(index).reader
+      )
     ).map(PreviousDocumentConsignmentLevelDomain.apply(document, _, _)(index))
+
 }

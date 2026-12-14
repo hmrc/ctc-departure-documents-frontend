@@ -27,36 +27,33 @@ import scala.util.matching.Regex
 trait Constraints {
 
   protected def firstError[A](constraints: Constraint[A]*): Constraint[A] =
-    Constraint {
-      input =>
-        constraints
-          .map(_.apply(input))
-          .find(_ != Valid)
-          .getOrElse(Valid)
+    Constraint { input =>
+      constraints
+        .map(_.apply(input))
+        .find(_ != Valid)
+        .getOrElse(Valid)
     }
 
   protected def minimumValue[A](minimum: A, errorKey: String)(implicit ev: Ordering[A]): Constraint[A] =
-    Constraint {
-      input =>
-        import ev.*
+    Constraint { input =>
+      import ev.*
 
-        if (input >= minimum) {
-          Valid
-        } else {
-          Invalid(errorKey, minimum)
-        }
+      if (input >= minimum) {
+        Valid
+      } else {
+        Invalid(errorKey, minimum)
+      }
     }
 
   protected def maximumValue[A](maximum: A, errorKey: String)(implicit ev: Ordering[A]): Constraint[A] =
-    Constraint {
-      input =>
-        import ev.*
+    Constraint { input =>
+      import ev.*
 
-        if (input <= maximum) {
-          Valid
-        } else {
-          Invalid(errorKey, maximum)
-        }
+      if (input <= maximum) {
+        Valid
+      } else {
+        Invalid(errorKey, maximum)
+      }
     }
 
   protected def regexp(regex: Regex, errorKey: String): Constraint[String] =
@@ -100,9 +97,11 @@ trait Constraints {
         Invalid(errorKey, args*)
     }
 
-  protected def maxLimit(consignmentLevelDocuments: ConsignmentLevelDocuments, attachedToAllItems: Boolean, errorKey: String)(implicit
-    config: FrontendAppConfig
-  ): Constraint[Document] =
+  protected def maxLimit(
+      consignmentLevelDocuments: ConsignmentLevelDocuments,
+      attachedToAllItems: Boolean,
+      errorKey: String
+  )(implicit config: FrontendAppConfig): Constraint[Document] =
     Constraint {
       case document if !attachedToAllItems || consignmentLevelDocuments.canAdd(document.`type`) =>
         Valid
@@ -117,4 +116,5 @@ trait Constraints {
       case _ =>
         Invalid(errorKey)
     }
+
 }

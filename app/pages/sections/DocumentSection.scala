@@ -27,4 +27,5 @@ case class DocumentSection(index: Index) extends Section[JsObject] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.DocumentAnswersController.onPageLoad(userAnswers.lrn, index))
+
 }

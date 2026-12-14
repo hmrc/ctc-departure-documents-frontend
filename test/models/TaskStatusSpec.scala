@@ -34,13 +34,11 @@ class TaskStatusSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
     }
 
     "when otherwise" - {
-      "must return false" in {
-        forAll(arbitrary[TaskStatus].retryUntil(_ != TaskStatus.Completed)) {
-          status =>
-            val result = status.isCompleted
-            result.mustEqual(false)
+      "must return false" in
+        forAll(arbitrary[TaskStatus].retryUntil(_ != TaskStatus.Completed)) { status =>
+          val result = status.isCompleted
+          result.mustEqual(false)
         }
-      }
     }
   }
 
@@ -54,13 +52,11 @@ class TaskStatusSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
     }
 
     "when otherwise" - {
-      "must return false" in {
-        forAll(arbitrary[TaskStatus].retryUntil(_ != TaskStatus.Unavailable)) {
-          status =>
-            val result = status.isUnavailable
-            result.mustEqual(false)
+      "must return false" in
+        forAll(arbitrary[TaskStatus].retryUntil(_ != TaskStatus.Unavailable)) { status =>
+          val result = status.isUnavailable
+          result.mustEqual(false)
         }
-      }
     }
   }
 
@@ -142,4 +138,5 @@ class TaskStatusSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
       result mustBe a[JsError]
     }
   }
+
 }

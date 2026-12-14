@@ -35,25 +35,34 @@ class PreviousDocumentTypeViewSpec extends InputSelectViewBehaviours[Document] {
   override def form: Form[Document] = new SelectableFormProvider()(prefix, SelectableList(values))
 
   override def applyView(form: Form[Document]): HtmlFormat.Appendable =
-    injector.instanceOf[PreviousDocumentTypeView].apply(form, lrn, values, NormalMode, declarationType, documentIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[PreviousDocumentTypeView]
+      .apply(form, lrn, values, NormalMode, declarationType, documentIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[Document] = arbitraryPreviousDocument
+  override implicit val arbitraryT: Arbitrary[Document] = arbitraryPreviousDocument
 
   override val prefix: String = "document.previousDocumentType"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Documents")
+  behave.like(pageWithSectionCaption("Documents"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithContent("p", s"You need to provide this as you’re creating a $declarationType declaration departing from Great Britain.")
+  behave.like(
+    pageWithContent(
+      "p",
+      s"You need to provide this as you’re creating a $declarationType declaration departing from Great Britain."
+    )
+  )
 
-  behave like pageWithContent("p", "You will be able to attach this document to the relevant item in your Items section.")
+  behave.like(
+    pageWithContent("p", "You will be able to attach this document to the relevant item in your Items section.")
+  )
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

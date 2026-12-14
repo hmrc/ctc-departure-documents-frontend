@@ -24,7 +24,7 @@ import pages.sections.DocumentsSection
 import javax.inject.Inject
 
 case class DocumentReferenceNumberViewModel(
-  otherReferenceNumbers: Seq[String]
+    otherReferenceNumbers: Seq[String]
 )
 
 object DocumentReferenceNumberViewModel {
@@ -33,11 +33,12 @@ object DocumentReferenceNumberViewModel {
 
     def apply(userAnswers: UserAnswers, index: Index): DocumentReferenceNumberViewModel =
       DocumentReferenceNumberViewModel.apply(userAnswers, index)
+
   }
 
   def apply(userAnswers: UserAnswers, index: Index): DocumentReferenceNumberViewModel = {
-    def getDocument(index: Index): Option[Document] = userAnswers.get(TypePage(index)) orElse
-      userAnswers.get(PreviousDocumentTypePage(index))
+    def getDocument(index: Index): Option[Document] =
+      userAnswers.get(TypePage(index)).orElse(userAnswers.get(PreviousDocumentTypePage(index)))
 
     val otherReferenceNumbers = getDocument(index) match {
       case Some(documentAtIndex) =>
@@ -45,12 +46,11 @@ object DocumentReferenceNumberViewModel {
           .getArray(DocumentsSection)
           .zipWithIndex
           .filterNot(_._2 == index)
-          .flatMap {
-            case (_, index) =>
-              getDocument(index) match {
-                case Some(`documentAtIndex`) => userAnswers.get(DocumentReferenceNumberPage(index))
-                case _                       => None
-              }
+          .flatMap { case (_, index) =>
+            getDocument(index) match {
+              case Some(`documentAtIndex`) => userAnswers.get(DocumentReferenceNumberPage(index))
+              case _                       => None
+            }
           }
       case None =>
         Nil
@@ -58,4 +58,5 @@ object DocumentReferenceNumberViewModel {
 
     new DocumentReferenceNumberViewModel(otherReferenceNumbers)
   }
+
 }

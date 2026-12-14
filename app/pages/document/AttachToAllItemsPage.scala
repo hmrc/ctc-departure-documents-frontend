@@ -43,6 +43,7 @@ abstract class BaseAttachToAllItemsPage(documentIndex: Index) extends QuestionPa
     case _ =>
       super.cleanup(value, userAnswers)
   }
+
 }
 
 case class AttachToAllItemsPage(documentIndex: Index) extends BaseAttachToAllItemsPage(documentIndex) {
@@ -50,11 +51,15 @@ case class AttachToAllItemsPage(documentIndex: Index) extends BaseAttachToAllIte
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(InferredAttachToAllItemsPage(documentIndex))
+
 }
 
-case class InferredAttachToAllItemsPage(documentIndex: Index) extends BaseAttachToAllItemsPage(documentIndex) with InferredPage[Boolean] {
+case class InferredAttachToAllItemsPage(documentIndex: Index)
+    extends BaseAttachToAllItemsPage(documentIndex)
+    with InferredPage[Boolean] {
   override def toString: String = "inferredAttachToAllItems"
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(AttachToAllItemsPage(documentIndex))
+
 }

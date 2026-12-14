@@ -33,10 +33,12 @@ import scala.concurrent.Future
 
 class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  private val formProvider                            = new AdditionalInformationFormProvider()
-  private val form                                    = formProvider("document.additionalInformation", documentIndex.display)
-  private val mode                                    = NormalMode
-  private lazy val documentAdditionalInformationRoute = routes.AdditionalInformationController.onPageLoad(lrn, mode, documentIndex).url
+  private val formProvider = new AdditionalInformationFormProvider()
+  private val form         = formProvider("document.additionalInformation", documentIndex.display)
+  private val mode         = NormalMode
+
+  private lazy val documentAdditionalInformationRoute =
+    routes.AdditionalInformationController.onPageLoad(lrn, mode, documentIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -83,7 +85,7 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
 
       setExistingUserAnswers(emptyUserAnswers)
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, documentAdditionalInformationRoute)
         .withFormUrlEncodedBody(("value", "testString"))
@@ -141,4 +143,5 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -28,4 +28,5 @@ class LineItemNumberPageSpec extends PageBehaviours {
 
     beRemovable[Int](LineItemNumberPage(index))
   }
+
 }

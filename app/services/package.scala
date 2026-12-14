@@ -26,9 +26,11 @@ package object services {
         case Right(value) => value
         case Left(ex)     => throw ex
       }
+
   }
 
   implicit class RichNonEmptySet[T](value: NonEmptySet[T]) {
     def toSeq: Seq[T] = value.toNonEmptyList.toList
   }
+
 }

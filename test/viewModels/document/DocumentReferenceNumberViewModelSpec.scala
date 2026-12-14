@@ -38,34 +38,30 @@ class DocumentReferenceNumberViewModelSpec extends SpecBase with ScalaCheckPrope
     "must return list of other reference numbers with same type" - {
       "when there is another document of the given type" - {
         "and reference number undefined at given index" - {
-          "when TypePage" in {
-            forAll(arbitrary[Document], nonEmptyString) {
-              (document, referenceNumber) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TypePage(Index(0)), document)
-                  .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
-                  .setValue(TypePage(Index(1)), document)
+          "when TypePage" in
+            forAll(arbitrary[Document], nonEmptyString) { (document, referenceNumber) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(TypePage(Index(0)), document)
+                .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
+                .setValue(TypePage(Index(1)), document)
 
-                val viewModel = DocumentReferenceNumberViewModel.apply(userAnswers, Index(1))
-                viewModel.otherReferenceNumbers mustEqual Seq(referenceNumber)
+              val viewModel = DocumentReferenceNumberViewModel.apply(userAnswers, Index(1))
+              viewModel.otherReferenceNumbers mustEqual Seq(referenceNumber)
             }
-          }
 
-          "when PreviousDocumentTypePage" in {
-            forAll(arbitrary[Document], nonEmptyString) {
-              (document, referenceNumber) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PreviousDocumentTypePage(Index(0)), document)
-                  .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
-                  .setValue(PreviousDocumentTypePage(Index(1)), document)
+          "when PreviousDocumentTypePage" in
+            forAll(arbitrary[Document], nonEmptyString) { (document, referenceNumber) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PreviousDocumentTypePage(Index(0)), document)
+                .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
+                .setValue(PreviousDocumentTypePage(Index(1)), document)
 
-                val viewModel = DocumentReferenceNumberViewModel.apply(userAnswers, Index(1))
-                viewModel.otherReferenceNumbers mustEqual Seq(referenceNumber)
+              val viewModel = DocumentReferenceNumberViewModel.apply(userAnswers, Index(1))
+              viewModel.otherReferenceNumbers mustEqual Seq(referenceNumber)
             }
-          }
         }
 
-        "and reference number defined at given index" in {
+        "and reference number defined at given index" in
           forAll(arbitrary[Document], nonEmptyString, nonEmptyString) {
             (document, referenceNumber1, referenceNumber2) =>
               val userAnswers = emptyUserAnswers
@@ -77,37 +73,31 @@ class DocumentReferenceNumberViewModelSpec extends SpecBase with ScalaCheckPrope
               val viewModel = DocumentReferenceNumberViewModel.apply(userAnswers, Index(1))
               viewModel.otherReferenceNumbers mustEqual Seq(referenceNumber1)
           }
-        }
       }
 
-      "when there is not another document of the given type" in {
-        forAll(arbitrary[Document], nonEmptyString) {
-          (document1, referenceNumber) =>
-            forAll(arbitrary[Document].retryUntil(_ != document1)) {
-              document2 =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TypePage(Index(0)), document1)
-                  .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
-                  .setValue(TypePage(Index(1)), document2)
-
-                val viewModel = DocumentReferenceNumberViewModel.apply(userAnswers, Index(1))
-                viewModel.otherReferenceNumbers mustEqual Nil
-            }
-        }
-      }
-
-      "when reference number undefined at given index" in {
-        forAll(arbitrary[Document], nonEmptyString) {
-          (document, referenceNumber) =>
+      "when there is not another document of the given type" in
+        forAll(arbitrary[Document], nonEmptyString) { (document1, referenceNumber) =>
+          forAll(arbitrary[Document].retryUntil(_ != document1)) { document2 =>
             val userAnswers = emptyUserAnswers
-              .setValue(TypePage(Index(0)), document)
+              .setValue(TypePage(Index(0)), document1)
               .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
-              .setValue(TypePage(Index(1)), document)
+              .setValue(TypePage(Index(1)), document2)
 
             val viewModel = DocumentReferenceNumberViewModel.apply(userAnswers, Index(1))
-            viewModel.otherReferenceNumbers mustEqual Seq(referenceNumber)
+            viewModel.otherReferenceNumbers mustEqual Nil
+          }
         }
-      }
+
+      "when reference number undefined at given index" in
+        forAll(arbitrary[Document], nonEmptyString) { (document, referenceNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(TypePage(Index(0)), document)
+            .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
+            .setValue(TypePage(Index(1)), document)
+
+          val viewModel = DocumentReferenceNumberViewModel.apply(userAnswers, Index(1))
+          viewModel.otherReferenceNumbers mustEqual Seq(referenceNumber)
+        }
     }
   }
 

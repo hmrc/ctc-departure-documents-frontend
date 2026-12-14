@@ -49,11 +49,11 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
   }
 
   private lazy val formProvider = new DocumentFormProvider()
-  private lazy val form         = formProvider("document.type", documentList, ConsignmentLevelDocuments(), attachedToAllItems)
-  private val mode              = NormalMode
+  private lazy val form = formProvider("document.type", documentList, ConsignmentLevelDocuments(), attachedToAllItems)
+  private val mode      = NormalMode
 
   private val mockDocumentTypesService: DocumentsService = mock[DocumentsService]
-  private lazy val typeRoute                             = routes.TypeController.onPageLoad(lrn, mode, documentIndex).url
+  private lazy val typeRoute = routes.TypeController.onPageLoad(lrn, mode, documentIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -103,7 +103,7 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
     "must redirect to the next page when valid data is submitted" in {
 
       when(mockDocumentTypesService.getDocuments(any())(any())).thenReturn(Future.successful(documentList))
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(baseAnswers)
 
@@ -161,4 +161,5 @@ class TypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with G
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -26,41 +26,56 @@ trait Mappings extends Formatters with Constraints {
   protected def text(errorKey: String = "error.required", args: Seq[Any] = Seq.empty): FieldMapping[String] =
     adaptedText(errorKey, args)(identity)
 
-  protected def adaptedText(errorKey: String = "error.required", args: Seq[Any] = Seq.empty)(f: String => String): FieldMapping[String] =
+  protected def adaptedText(errorKey: String = "error.required", args: Seq[Any] = Seq.empty)(
+      f: String => String
+  ): FieldMapping[String] =
     of(stringFormatter(errorKey, args)(f))
 
   protected def int(
-    requiredKey: String = "error.required",
-    wholeNumberKey: String = "error.wholeNumber",
-    nonNumericKey: String = "error.nonNumeric",
-    args: Seq[String] = Seq.empty
+      requiredKey: String = "error.required",
+      wholeNumberKey: String = "error.wholeNumber",
+      nonNumericKey: String = "error.nonNumeric",
+      args: Seq[String] = Seq.empty
   ): FieldMapping[Int] =
     of(intFormatter(requiredKey, wholeNumberKey, nonNumericKey, args))
 
   protected def bigDecimal(
-    requiredKey: String = "error.required",
-    invalidCharactersKey: String = "error.invalidCharacters",
-    invalidFormatKey: String = "error.invalidFormat",
-    invalidValueKey: String = "error.invalidValue",
-    args: Seq[String] = Seq.empty
+      requiredKey: String = "error.required",
+      invalidCharactersKey: String = "error.invalidCharacters",
+      invalidFormatKey: String = "error.invalidFormat",
+      invalidValueKey: String = "error.invalidValue",
+      args: Seq[String] = Seq.empty
   ): FieldMapping[BigDecimal] =
     of(bigDecimalFormatter(requiredKey, invalidCharactersKey, invalidFormatKey, invalidValueKey, args))
 
-  protected def mandatoryIfBoolean(errorKey: String = "error.required", condition: Boolean, defaultValue: Boolean): FieldMapping[Boolean] =
+  protected def mandatoryIfBoolean(
+      errorKey: String = "error.required",
+      condition: Boolean,
+      defaultValue: Boolean
+  ): FieldMapping[Boolean] =
     if (condition) boolean(errorKey) else of(ignoredFormat(defaultValue))
 
-  protected def boolean(requiredKey: String = "error.required", invalidKey: String = "error.boolean", args: Seq[Any] = Seq.empty): FieldMapping[Boolean] =
+  protected def boolean(
+      requiredKey: String = "error.required",
+      invalidKey: String = "error.boolean",
+      args: Seq[Any] = Seq.empty
+  ): FieldMapping[Boolean] =
     of(booleanFormatter(requiredKey, invalidKey, args))
 
-  protected def enumerable[A <: Radioable[A]](requiredKey: String = "error.required", invalidKey: String = "error.invalid", args: Seq[String] = Seq.empty)(
-    implicit ev: Enumerable[A]
+  protected def enumerable[A <: Radioable[A]](
+      requiredKey: String = "error.required",
+      invalidKey: String = "error.invalid",
+      args: Seq[String] = Seq.empty
+  )(
+      implicit ev: Enumerable[A]
   ): FieldMapping[A] =
     of(enumerableFormatter[A](requiredKey, invalidKey, args))
 
   protected def selectable[T <: Selectable](
-    selectableList: SelectableList[T],
-    errorKey: String = "error.required",
-    args: Seq[Any] = Seq.empty
+      selectableList: SelectableList[T],
+      errorKey: String = "error.required",
+      args: Seq[Any] = Seq.empty
   ): FieldMapping[T] =
     of(selectableFormatter[T](selectableList, errorKey, args))
+
 }

@@ -42,4 +42,5 @@ case object AddDocumentsYesNoPage extends QuestionPage[Boolean] {
       case _ =>
         super.cleanup(value, userAnswers)
     }
+
 }

@@ -32,13 +32,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddDocumentsYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: DocumentsNavigatorProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddDocumentsYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: DocumentsNavigatorProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddDocumentsYesNoView
 )(implicit ec: ExecutionContext, frontendAppConfig: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -55,8 +55,8 @@ class AddDocumentsYesNoController @Inject() (
       Ok(view(preparedForm, lrn, mode))
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
@@ -67,17 +67,17 @@ class AddDocumentsYesNoController @Inject() (
               .writeToUserAnswers(value)
               .updateTask()
               .writeToSession(sessionRepository)
-              .getNextPage {
-                (page, userAnswers) =>
-                  if (value) {
-                    navigator.nextPage(userAnswers, Some(page))
-                  } else {
-                    routes.RedirectController.declarationSummary(lrn)
-                  }
+              .getNextPage { (page, userAnswers) =>
+                if (value) {
+                  navigator.nextPage(userAnswers, Some(page))
+                } else {
+                  routes.RedirectController.declarationSummary(lrn)
+                }
               }
               .updateItems(lrn)
               .navigate()
           }
         )
-  }
+    }
+
 }

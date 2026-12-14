@@ -35,14 +35,12 @@ class DocumentsNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with
       val navigator         = navigatorProvider.apply(mode)
 
       "when answers complete" - {
-        "must redirect to add another document" in {
-          forAll(arbitraryDocumentsAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.AddAnotherDocumentController.onPageLoad(lrn))
+        "must redirect to add another document" in
+          forAll(arbitraryDocumentsAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.AddAnotherDocumentController.onPageLoad(lrn))
           }
-        }
       }
     }
 
@@ -53,15 +51,14 @@ class DocumentsNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with
       val navigator         = navigatorProvider.apply(mode)
 
       "when answers complete" - {
-        "must redirect to add another document" in {
-          forAll(arbitraryDocumentsAnswers(emptyUserAnswers)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.routes.AddAnotherDocumentController.onPageLoad(lrn))
+        "must redirect to add another document" in
+          forAll(arbitraryDocumentsAnswers(emptyUserAnswers)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.routes.AddAnotherDocumentController.onPageLoad(lrn))
           }
-        }
       }
     }
   }
+
 }

@@ -27,6 +27,7 @@ class DocumentNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfi
 
   def apply(mode: Mode, index: Index): UserAnswersNavigator =
     new DocumentNavigator(mode, index)
+
 }
 
 trait DocumentNavigatorProvider {
@@ -34,10 +35,12 @@ trait DocumentNavigatorProvider {
   def apply(mode: Mode, index: Index): UserAnswersNavigator
 }
 
-class DocumentNavigator(override val mode: Mode, index: Index)(implicit override val config: FrontendAppConfig) extends UserAnswersNavigator {
+class DocumentNavigator(override val mode: Mode, index: Index)(implicit override val config: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = DocumentDomain
 
-  implicit override val reader: UserAnswersReader[DocumentDomain] =
+  override implicit val reader: UserAnswersReader[DocumentDomain] =
     DocumentDomain.userAnswersReader(index).apply(Nil)
+
 }

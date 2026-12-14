@@ -35,21 +35,21 @@ class LineItemNumberViewSpec extends InputTextViewBehaviours[Int] {
   override def applyView(form: Form[Int]): HtmlFormat.Appendable =
     injector.instanceOf[LineItemNumberView].apply(form, lrn, NormalMode, index)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[Int] = Arbitrary(Gen.choose(0, maxInt))
+  override implicit val arbitraryT: Arbitrary[Int] = Arbitrary(Gen.choose(0, maxInt))
 
   override val prefix: String = "document.lineItemNumber"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Documents")
+  behave.like(pageWithSectionCaption("Documents"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("This can be up to 5 numbers long.")
+  behave.like(pageWithHint("This can be up to 5 numbers long."))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

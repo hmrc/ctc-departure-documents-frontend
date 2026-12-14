@@ -31,7 +31,11 @@ import play.api.libs.json.JsResultException
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler with ScalaCheckPropertyChecks with EitherValues {
+class ReferenceDataConnectorSpec
+    extends ItSpecBase
+    with WireMockServerHandler
+    with ScalaCheckPropertyChecks
+    with EitherValues {
 
   private lazy val connector: ReferenceDataConnector = app.injector.instanceOf[ReferenceDataConnector]
 
@@ -48,17 +52,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
     val previousDocumentResponseJson: String =
       s"""
-          |[
-          |  {
-          |    "key": "1",
-          |     "value": "Certificate of quality"
-          |    },
-          |  {
-          |      "key": "4",
-          |      "value": "Blah"
-          |    }
-          |]
-          |""".stripMargin
+         |[
+         |  {
+         |    "key": "1",
+         |     "value": "Certificate of quality"
+         |    },
+         |  {
+         |      "key": "4",
+         |      "value": "Blah"
+         |    }
+         |]
+         |""".stripMargin
 
     "must return list of previous documents when successful" in {
       server.stubFor(
@@ -66,21 +70,19 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
           .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
           .willReturn(okJson(previousDocumentResponseJson))
       )
-      val expectResult = NonEmptySet.of(Document(Previous, "1", "Certificate of quality"), Document(Previous, "4", "Blah"))
+      val expectResult =
+        NonEmptySet.of(Document(Previous, "1", "Certificate of quality"), Document(Previous, "4", "Blah"))
 
       connector.getPreviousDocuments().futureValue.value mustEqual expectResult
     }
-    "must throw a NoReferenceDataFoundException for an empty response" in {
+    "must throw a NoReferenceDataFoundException for an empty response" in
       checkNoReferenceDataFoundResponse(url, connector.getPreviousDocuments())
-    }
 
-    "must return an exception when an error response is returned" in {
+    "must return an exception when an error response is returned" in
       checkErrorResponse(url, connector.getPreviousDocuments())
-    }
 
-    "must return an exception when invalid JSON is returned" in {
+    "must return an exception when invalid JSON is returned" in
       checkJsErrorResponse(url, connector.getPreviousDocuments())
-    }
 
   }
 
@@ -107,17 +109,14 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       connector.getPreviousDocumentExport().futureValue.value mustEqual expectResult
     }
-    "must throw a NoReferenceDataFoundException for an empty response" in {
+    "must throw a NoReferenceDataFoundException for an empty response" in
       checkNoReferenceDataFoundResponse(url, connector.getPreviousDocumentExport())
-    }
 
-    "must return an exception when an error response is returned" in {
+    "must return an exception when an error response is returned" in
       checkErrorResponse(url, connector.getPreviousDocumentExport())
-    }
 
-    "must return an exception when invalid JSON is returned" in {
+    "must return an exception when invalid JSON is returned" in
       checkJsErrorResponse(url, connector.getPreviousDocumentExport())
-    }
   }
 
   "getTransportDocuments" - {
@@ -125,17 +124,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
     val transportDocumentResponseJson: String =
       s"""
-          |[
-          |  {
-          |    "key": "1",
-          |     "value": "Certificate of quality"
-          |    },
-          |  {
-          |      "key": "4",
-          |      "value": "Blah"
-          |    }
-          |]
-          |""".stripMargin
+         |[
+         |  {
+         |    "key": "1",
+         |     "value": "Certificate of quality"
+         |    },
+         |  {
+         |      "key": "4",
+         |      "value": "Blah"
+         |    }
+         |]
+         |""".stripMargin
 
     "must return list of documents when successful" in {
       server.stubFor(
@@ -151,17 +150,14 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       connector.getTransportDocuments().futureValue.value mustEqual expectResult
     }
-    "must throw a NoReferenceDataFoundException for an empty response" in {
+    "must throw a NoReferenceDataFoundException for an empty response" in
       checkNoReferenceDataFoundResponse(url, connector.getTransportDocuments())
-    }
 
-    "must return an exception when an error response is returned" in {
+    "must return an exception when an error response is returned" in
       checkErrorResponse(url, connector.getTransportDocuments())
-    }
 
-    "must return an exception when invalid JSON is returned" in {
+    "must return an exception when invalid JSON is returned" in
       checkJsErrorResponse(url, connector.getTransportDocuments())
-    }
 
   }
 
@@ -170,17 +166,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
     val supportingDocumentResponseJson: String =
       s"""
-          |[
-          |  {
-          |    "key": "1",
-          |     "value": "Certificate of quality"
-          |    },
-          |  {
-          |      "key": "4",
-          |      "value": "Blah"
-          |    }
-          |]
-          |""".stripMargin
+         |[
+         |  {
+         |    "key": "1",
+         |     "value": "Certificate of quality"
+         |    },
+         |  {
+         |      "key": "4",
+         |      "value": "Blah"
+         |    }
+         |]
+         |""".stripMargin
     "must return list of documents when successful" in {
       server.stubFor(
         get(urlEqualTo(url))
@@ -196,17 +192,14 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
       connector.getSupportingDocuments().futureValue.value mustEqual expectResult
     }
 
-    "must throw a NoReferenceDataFoundException for an empty response" in {
+    "must throw a NoReferenceDataFoundException for an empty response" in
       checkNoReferenceDataFoundResponse(url, connector.getSupportingDocuments())
-    }
 
-    "must return an exception when an error response is returned" in {
+    "must return an exception when an error response is returned" in
       checkErrorResponse(url, connector.getSupportingDocuments())
-    }
 
-    "must return an exception when invalid JSON is returned" in {
+    "must return an exception when invalid JSON is returned" in
       checkJsErrorResponse(url, connector.getSupportingDocuments())
-    }
   }
 
   private def checkNoReferenceDataFoundResponse(url: String, result: => Future[Either[Exception, ?]]): Assertion = {
@@ -227,18 +220,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
   private def checkErrorResponse(url: String, result: => Future[Either[Exception, ?]]): Assertion = {
     val errorResponses: Gen[Int] = Gen.chooseNum(400: Int, 599: Int)
 
-    forAll(errorResponses) {
-      errorResponse =>
-        server.stubFor(
-          get(urlEqualTo(url))
-            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-            .willReturn(
-              aResponse()
-                .withStatus(errorResponse)
-            )
-        )
+    forAll(errorResponses) { errorResponse =>
+      server.stubFor(
+        get(urlEqualTo(url))
+          .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+          .willReturn(
+            aResponse()
+              .withStatus(errorResponse)
+          )
+      )
 
-        result.futureValue.left.value mustBe an[Exception]
+      result.futureValue.left.value mustBe an[Exception]
     }
   }
 

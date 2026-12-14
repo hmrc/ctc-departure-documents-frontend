@@ -36,15 +36,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class PreviousDocumentTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: DocumentNavigatorProvider,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: DocumentFormProvider,
-  service: DocumentsService,
-  val controllerComponents: MessagesControllerComponents,
-  view: PreviousDocumentTypeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: DocumentNavigatorProvider,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: DocumentFormProvider,
+    service: DocumentsService,
+    val controllerComponents: MessagesControllerComponents,
+    view: PreviousDocumentTypeView
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -58,41 +58,52 @@ class PreviousDocumentTypeController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage.getFirst(AttachToAllItemsPage(documentIndex), InferredAttachToAllItemsPage(documentIndex)))
+    .andThen(
+      getMandatoryPage.getFirst(AttachToAllItemsPage(documentIndex), InferredAttachToAllItemsPage(documentIndex))
+    )
     .andThen(getMandatoryPage.getSecond(TransitOperationDeclarationTypePage))
-    .async {
-      implicit request =>
-        service.getPreviousDocuments().map {
-          previousDocumentTypeList =>
-            val form = formProvider(prefix, previousDocumentTypeList, consignmentLevelDocuments(documentIndex), request.arg._1)
-            val preparedForm = request.userAnswers.get(PreviousDocumentTypePage(documentIndex)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-
-            Ok(view(preparedForm, lrn, previousDocumentTypeList.values, mode, request.arg._2, documentIndex))
+    .async { implicit request =>
+      service.getPreviousDocuments().map { previousDocumentTypeList =>
+        val form =
+          formProvider(prefix, previousDocumentTypeList, consignmentLevelDocuments(documentIndex), request.arg._1)
+        val preparedForm = request.userAnswers.get(PreviousDocumentTypePage(documentIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
         }
+
+        Ok(view(preparedForm, lrn, previousDocumentTypeList.values, mode, request.arg._2, documentIndex))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage.getFirst(AttachToAllItemsPage(documentIndex), InferredAttachToAllItemsPage(documentIndex)))
+    .andThen(
+      getMandatoryPage.getFirst(AttachToAllItemsPage(documentIndex), InferredAttachToAllItemsPage(documentIndex))
+    )
     .andThen(getMandatoryPage.getSecond(TransitOperationDeclarationTypePage))
-    .async {
-      implicit request =>
-        service.getPreviousDocuments().flatMap {
-          previousDocumentTypeList =>
-            val form = formProvider(prefix, previousDocumentTypeList, consignmentLevelDocuments(documentIndex), request.arg._1)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors =>
-                  Future.successful(BadRequest(view(formWithErrors, lrn, previousDocumentTypeList.values, mode, request.arg._2, documentIndex))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode, documentIndex)
-                  PreviousDocumentTypePage(documentIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      service.getPreviousDocuments().flatMap { previousDocumentTypeList =>
+        val form =
+          formProvider(prefix, previousDocumentTypeList, consignmentLevelDocuments(documentIndex), request.arg._1)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(formWithErrors, lrn, previousDocumentTypeList.values, mode, request.arg._2, documentIndex)
+                )
+              ),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, documentIndex)
+              PreviousDocumentTypePage(documentIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
+      }
     }
+
 }

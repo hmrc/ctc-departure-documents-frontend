@@ -35,15 +35,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: DocumentNavigatorProvider,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: DocumentFormProvider,
-  service: DocumentsService,
-  val controllerComponents: MessagesControllerComponents,
-  view: TypeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: DocumentNavigatorProvider,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: DocumentFormProvider,
+    service: DocumentsService,
+    val controllerComponents: MessagesControllerComponents,
+    view: TypeView
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -58,37 +58,39 @@ class TypeController @Inject() (
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(AttachToAllItemsPage(documentIndex), InferredAttachToAllItemsPage(documentIndex)))
-    .async {
-      implicit request =>
-        service.getDocuments(request.arg).map {
-          documentList =>
-            val form = formProvider(prefix, documentList, consignmentLevelDocuments(documentIndex), request.arg)
-            val preparedForm = request.userAnswers.get(TypePage(documentIndex)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-
-            Ok(view(preparedForm, lrn, documentList.values, mode, documentIndex))
+    .async { implicit request =>
+      service.getDocuments(request.arg).map { documentList =>
+        val form = formProvider(prefix, documentList, consignmentLevelDocuments(documentIndex), request.arg)
+        val preparedForm = request.userAnswers.get(TypePage(documentIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
         }
+
+        Ok(view(preparedForm, lrn, documentList.values, mode, documentIndex))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(AttachToAllItemsPage(documentIndex), InferredAttachToAllItemsPage(documentIndex)))
-    .async {
-      implicit request =>
-        service.getDocuments(request.arg).flatMap {
-          documentList =>
-            val form = formProvider(prefix, documentList, consignmentLevelDocuments(documentIndex), request.arg)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, documentList.values, mode, documentIndex))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode, documentIndex)
-                  TypePage(documentIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      service.getDocuments(request.arg).flatMap { documentList =>
+        val form = formProvider(prefix, documentList, consignmentLevelDocuments(documentIndex), request.arg)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, documentList.values, mode, documentIndex))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, documentIndex)
+              TypePage(documentIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
+      }
     }
+
 }

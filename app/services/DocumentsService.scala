@@ -26,10 +26,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DocumentsService @Inject() (
-  val referenceDataConnector: ReferenceDataConnector
+    val referenceDataConnector: ReferenceDataConnector
 )(implicit val ec: ExecutionContext) {
 
-  def getTransportDocuments(attachToAllItems: Boolean)(implicit hc: HeaderCarrier): Future[Option[NonEmptySet[Document]]] =
+  def getTransportDocuments(
+      attachToAllItems: Boolean
+  )(implicit hc: HeaderCarrier): Future[Option[NonEmptySet[Document]]] =
     if (attachToAllItems) {
       referenceDataConnector
         .getTransportDocuments()
@@ -37,7 +39,9 @@ class DocumentsService @Inject() (
         .map(Some(_))
     } else Future.successful(None)
 
-  private def getPreviousDocumentExport(attachToAllItems: Boolean)(implicit hc: HeaderCarrier): Future[Option[NonEmptySet[Document]]] =
+  private def getPreviousDocumentExport(
+      attachToAllItems: Boolean
+  )(implicit hc: HeaderCarrier): Future[Option[NonEmptySet[Document]]] =
     if (attachToAllItems) {
       referenceDataConnector
         .getPreviousDocumentExport()
@@ -63,4 +67,5 @@ class DocumentsService @Inject() (
       .getPreviousDocuments()
       .map(_.resolve())
       .map(SelectableList(_))
+
 }

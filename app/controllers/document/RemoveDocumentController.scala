@@ -36,12 +36,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveDocumentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveDocumentView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveDocumentView
 )(implicit ec: ExecutionContext, appConfig: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,39 +54,37 @@ class RemoveDocumentController @Inject() (
   private def document(index: Index)(implicit request: DataRequest[?]): String =
     DocumentDomain.asString(
       index,
-      request.userAnswers.get(TypePage(index)) orElse request.userAnswers.get(PreviousDocumentTypePage(index)),
+      request.userAnswers.get(TypePage(index)).orElse(request.userAnswers.get(PreviousDocumentTypePage(index))),
       request.userAnswers.get(DocumentReferenceNumberPage(index))
     )
 
   def onPageLoad(lrn: LocalReferenceNumber, documentIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, DocumentSection(documentIndex), addAnother(lrn)) {
-      implicit request =>
-        Ok(view(form, lrn, documentIndex, document(documentIndex)))
+    .requireIndex(lrn, DocumentSection(documentIndex), addAnother(lrn)) { implicit request =>
+      Ok(view(form, lrn, documentIndex, document(documentIndex)))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, documentIndex: Index): Action[AnyContent] = actions
     .requireIndex(lrn, DocumentSection(documentIndex), addAnother(lrn))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, documentIndex, document(documentIndex)))),
-            {
-              case true =>
-                DocumentSection(documentIndex)
-                  .removeFromUserAnswers()
-                  .removeDocumentFromItems(request.userAnswers.get(DocumentUuidPage(documentIndex)))
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .getNextPage {
-                    _ => addAnother(lrn)
-                  }
-                  .updateItems(lrn)
-                  .navigate()
-              case false =>
-                Future.successful(Redirect(addAnother(lrn)))
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, documentIndex, document(documentIndex)))),
+          {
+            case true =>
+              DocumentSection(documentIndex)
+                .removeFromUserAnswers()
+                .removeDocumentFromItems(request.userAnswers.get(DocumentUuidPage(documentIndex)))
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .getNextPage(_ => addAnother(lrn))
+                .updateItems(lrn)
+                .navigate()
+            case false =>
+              Future.successful(Redirect(addAnother(lrn)))
+          }
+        )
     }
+
 }

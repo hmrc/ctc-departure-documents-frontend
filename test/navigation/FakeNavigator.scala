@@ -25,10 +25,12 @@ class FakeNavigator(desiredRoute: Call) extends Navigator {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeDocumentsNavigator(desiredRoute: Call, mode: Mode)(implicit config: FrontendAppConfig) extends DocumentsNavigator(mode) {
+class FakeDocumentsNavigator(desiredRoute: Call, mode: Mode)(implicit config: FrontendAppConfig)
+    extends DocumentsNavigator(mode) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }
 
-class FakeDocumentNavigator(desiredRoute: Call, mode: Mode, index: Index)(implicit config: FrontendAppConfig) extends DocumentNavigator(mode, index) {
+class FakeDocumentNavigator(desiredRoute: Call, mode: Mode, index: Index)(implicit config: FrontendAppConfig)
+    extends DocumentNavigator(mode, index) {
   override def nextPage(userAnswers: UserAnswers, currentPage: Option[Page]): Call = desiredRoute
 }

@@ -39,9 +39,8 @@ class DocumentsDomainSpec extends SpecBase with Generators with ScalaCheckProper
 
         val numberOfItems = Gen.choose(1, 3).sample.value
 
-        val userAnswers = (0 until numberOfItems).foldLeft(initialAnswers) {
-          case (updatedUserAnswers, index) =>
-            arbitraryDocumentAnswers(updatedUserAnswers, Index(index)).sample.value
+        val userAnswers = (0 until numberOfItems).foldLeft(initialAnswers) { case (updatedUserAnswers, index) =>
+          arbitraryDocumentAnswers(updatedUserAnswers, Index(index)).sample.value
         }
 
         val result = DocumentsDomain.userAnswersReader.run(userAnswers)
@@ -54,40 +53,38 @@ class DocumentsDomainSpec extends SpecBase with Generators with ScalaCheckProper
         "and Declaration Type is not in set T2 or T2F" in {
           val declarationTypeGen   = arbitrary[String](arbitraryNonT2OrT2FDeclarationType)
           val officeOfDepartureGen = arbitrary[CustomsOffice](arbitraryGbCustomsOffice)
-          forAll(declarationTypeGen, officeOfDepartureGen) {
-            (declarationType, officeOfDeparture) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, declarationType)
-                .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
-                .setValue(AddDocumentsYesNoPage, false)
+          forAll(declarationTypeGen, officeOfDepartureGen) { (declarationType, officeOfDeparture) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, declarationType)
+              .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
+              .setValue(AddDocumentsYesNoPage, false)
 
-              val result = DocumentsDomain.userAnswersReader.run(userAnswers)
+            val result = DocumentsDomain.userAnswersReader.run(userAnswers)
 
-              result.value.value.documents mustEqual Nil
-              result.value.pages mustEqual Seq(
-                AddDocumentsYesNoPage,
-                AddAnotherDocumentPage
-              )
+            result.value.value.documents mustEqual Nil
+            result.value.pages mustEqual Seq(
+              AddDocumentsYesNoPage,
+              AddAnotherDocumentPage
+            )
           }
         }
 
         "and Office of Departure is not in GB" in {
           val declarationTypeGen   = arbitrary[String](arbitraryT2OrT2FDeclarationType)
           val officeOfDepartureGen = arbitrary[CustomsOffice](arbitraryXiCustomsOffice)
-          forAll(declarationTypeGen, officeOfDepartureGen) {
-            (declarationType, officeOfDeparture) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, declarationType)
-                .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
-                .setValue(AddDocumentsYesNoPage, false)
+          forAll(declarationTypeGen, officeOfDepartureGen) { (declarationType, officeOfDeparture) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, declarationType)
+              .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
+              .setValue(AddDocumentsYesNoPage, false)
 
-              val result = DocumentsDomain.userAnswersReader.run(userAnswers)
+            val result = DocumentsDomain.userAnswersReader.run(userAnswers)
 
-              result.value.value.documents mustEqual Nil
-              result.value.pages mustEqual Seq(
-                AddDocumentsYesNoPage,
-                AddAnotherDocumentPage
-              )
+            result.value.value.documents mustEqual Nil
+            result.value.pages mustEqual Seq(
+              AddDocumentsYesNoPage,
+              AddAnotherDocumentPage
+            )
           }
         }
       }
@@ -100,36 +97,34 @@ class DocumentsDomainSpec extends SpecBase with Generators with ScalaCheckProper
         "and Declaration Type is not in set T2 or T2F" in {
           val declarationTypeGen   = arbitrary[String](arbitraryNonT2OrT2FDeclarationType)
           val officeOfDepartureGen = arbitrary[CustomsOffice](arbitraryGbCustomsOffice)
-          forAll(declarationTypeGen, officeOfDepartureGen) {
-            (declarationType, officeOfDeparture) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, declarationType)
-                .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
+          forAll(declarationTypeGen, officeOfDepartureGen) { (declarationType, officeOfDeparture) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, declarationType)
+              .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
 
-              val result = DocumentsDomain.userAnswersReader.run(userAnswers)
+            val result = DocumentsDomain.userAnswersReader.run(userAnswers)
 
-              result.left.value.page mustEqual AddDocumentsYesNoPage
-              result.left.value.pages mustEqual Seq(
-                AddDocumentsYesNoPage
-              )
+            result.left.value.page mustEqual AddDocumentsYesNoPage
+            result.left.value.pages mustEqual Seq(
+              AddDocumentsYesNoPage
+            )
           }
         }
 
         "and Office of Departure is not in GB" in {
           val declarationTypeGen   = arbitrary[String](arbitraryT2OrT2FDeclarationType)
           val officeOfDepartureGen = arbitrary[CustomsOffice](arbitraryXiCustomsOffice)
-          forAll(declarationTypeGen, officeOfDepartureGen) {
-            (declarationType, officeOfDeparture) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, declarationType)
-                .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
+          forAll(declarationTypeGen, officeOfDepartureGen) { (declarationType, officeOfDeparture) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, declarationType)
+              .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
 
-              val result = DocumentsDomain.userAnswersReader.run(userAnswers)
+            val result = DocumentsDomain.userAnswersReader.run(userAnswers)
 
-              result.left.value.page mustEqual AddDocumentsYesNoPage
-              result.left.value.pages mustEqual Seq(
-                AddDocumentsYesNoPage
-              )
+            result.left.value.page mustEqual AddDocumentsYesNoPage
+            result.left.value.pages mustEqual Seq(
+              AddDocumentsYesNoPage
+            )
           }
         }
       }
@@ -138,21 +133,21 @@ class DocumentsDomainSpec extends SpecBase with Generators with ScalaCheckProper
         "and attach to all items is unanswered at index 0" in {
           val declarationTypeGen   = arbitrary[String](arbitraryT2OrT2FDeclarationType)
           val officeOfDepartureGen = arbitrary[CustomsOffice](arbitraryGbCustomsOffice)
-          forAll(declarationTypeGen, officeOfDepartureGen) {
-            (declarationType, officeOfDeparture) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, declarationType)
-                .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
+          forAll(declarationTypeGen, officeOfDepartureGen) { (declarationType, officeOfDeparture) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, declarationType)
+              .setValue(TransitOperationOfficeOfDeparturePage, officeOfDeparture)
 
-              val result = DocumentsDomain.userAnswersReader.run(userAnswers)
+            val result = DocumentsDomain.userAnswersReader.run(userAnswers)
 
-              result.left.value.page mustEqual AttachToAllItemsPage(Index(0))
-              result.left.value.pages mustEqual Seq(
-                AttachToAllItemsPage(Index(0))
-              )
+            result.left.value.page mustEqual AttachToAllItemsPage(Index(0))
+            result.left.value.pages mustEqual Seq(
+              AttachToAllItemsPage(Index(0))
+            )
           }
         }
       }
     }
   }
+
 }

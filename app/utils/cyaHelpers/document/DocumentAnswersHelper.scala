@@ -24,8 +24,8 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 import utils.cyaHelpers.AnswersHelper
 
 class DocumentAnswersHelper(
-  userAnswers: UserAnswers,
-  documentIndex: Index
+    userAnswers: UserAnswers,
+    documentIndex: Index
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers, CheckMode) {
 
@@ -84,4 +84,5 @@ class DocumentAnswersHelper(
     prefix = "document.additionalInformation",
     id = Some("change-additional-information")
   )
+
 }

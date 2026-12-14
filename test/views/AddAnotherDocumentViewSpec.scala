@@ -44,16 +44,21 @@ class AddAnotherDocumentViewSpec extends ListWithActionsViewBehaviours {
 
   override val prefix: String = "addAnotherDocument"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Documents")
+  behave.like(pageWithSectionCaption("Documents"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel)
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel))
 
-  behave like pageWithItemsMaxedOutWithRadioItems(maxedOutViewModel)
+  behave.like(pageWithItemsMaxedOutWithRadioItems(maxedOutViewModel))
 
-  behave like pageWithContent("p", "Once you’ve added all your documents here, you can then attach them to the relevant items in your Items section.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "Once you’ve added all your documents here, you can then attach them to the relevant items in your Items section."
+    )
+  )
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
 }

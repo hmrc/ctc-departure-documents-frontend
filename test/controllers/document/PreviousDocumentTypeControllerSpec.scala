@@ -52,12 +52,16 @@ class PreviousDocumentTypeControllerSpec extends SpecBase with AppWithDefaultMoc
   }
 
   private lazy val formProvider = new DocumentFormProvider()
-  private lazy val form         = formProvider("document.previousDocumentType", previousDocumentList, ConsignmentLevelDocuments(), attachedToAllItems)
-  private val mode              = NormalMode
+
+  private lazy val form =
+    formProvider("document.previousDocumentType", previousDocumentList, ConsignmentLevelDocuments(), attachedToAllItems)
+
+  private val mode = NormalMode
 
   private val mockDocumentService: DocumentsService = mock[DocumentsService]
 
-  private lazy val previousDocumentTypeRoute = routes.PreviousDocumentTypeController.onPageLoad(lrn, mode, documentIndex).url
+  private lazy val previousDocumentTypeRoute =
+    routes.PreviousDocumentTypeController.onPageLoad(lrn, mode, documentIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -105,7 +109,10 @@ class PreviousDocumentTypeControllerSpec extends SpecBase with AppWithDefaultMoc
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, previousDocumentList.values, mode, declarationType, documentIndex)(request, messages).toString
+        view(filledForm, lrn, previousDocumentList.values, mode, declarationType, documentIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
@@ -113,7 +120,7 @@ class PreviousDocumentTypeControllerSpec extends SpecBase with AppWithDefaultMoc
       val userAnswers = baseAnswers.setValue(TransitOperationDeclarationTypePage, declarationType)
 
       when(mockDocumentService.getPreviousDocuments()(any())).thenReturn(Future.successful(previousDocumentList))
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(userAnswers)
 
@@ -144,7 +151,10 @@ class PreviousDocumentTypeControllerSpec extends SpecBase with AppWithDefaultMoc
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, previousDocumentList.values, mode, declarationType, documentIndex)(request, messages).toString
+        view(boundForm, lrn, previousDocumentList.values, mode, declarationType, documentIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -173,4 +183,5 @@ class PreviousDocumentTypeControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

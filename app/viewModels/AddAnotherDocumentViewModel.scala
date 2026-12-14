@@ -25,9 +25,9 @@ import utils.cyaHelpers.DocumentsAnswersHelper
 import javax.inject.Inject
 
 case class AddAnotherDocumentViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  allowMore: Boolean
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    allowMore: Boolean
 ) extends AddAnotherViewModel {
   override val prefix: String = "addAnotherDocument"
 }
@@ -36,7 +36,9 @@ object AddAnotherDocumentViewModel {
 
   class AddAnotherDocumentViewModelProvider @Inject() {
 
-    def apply(userAnswers: UserAnswers)(implicit messages: Messages, config: FrontendAppConfig): AddAnotherDocumentViewModel = {
+    def apply(
+        userAnswers: UserAnswers
+    )(implicit messages: Messages, config: FrontendAppConfig): AddAnotherDocumentViewModel = {
       val helper = new DocumentsAnswersHelper(userAnswers)
 
       val listItems = helper.listItems.collect {
@@ -52,5 +54,7 @@ object AddAnotherDocumentViewModel {
         allowMore = !consignmentLevelDocuments.cannotAddAnyMore
       )
     }
+
   }
+
 }

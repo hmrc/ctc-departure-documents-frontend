@@ -28,4 +28,5 @@ class SelectableFormProvider @Inject() extends Mappings {
     Form(
       "value" -> selectable[T](selectableList, s"$prefix.error.required", args)
     )
+
 }

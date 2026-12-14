@@ -33,11 +33,11 @@ private[utils] class SummaryListRowHelper(implicit messages: Messages) {
   protected def formatAsText[T](answer: T): Content = s"$answer".toText
 
   protected def buildRow(
-    prefix: String,
-    answer: Content,
-    id: Option[String],
-    call: Call,
-    args: Any*
+      prefix: String,
+      answer: Content,
+      id: Option[String],
+      call: Call,
+      args: Any*
   ): SummaryListRow =
     buildSimpleRow(
       prefix = prefix,
@@ -49,30 +49,27 @@ private[utils] class SummaryListRowHelper(implicit messages: Messages) {
     )
 
   protected def buildSimpleRow(
-    prefix: String,
-    label: String,
-    answer: Content,
-    id: Option[String],
-    call: Option[Call],
-    args: Any*
+      prefix: String,
+      label: String,
+      answer: Content,
+      id: Option[String],
+      call: Option[Call],
+      args: Any*
   ): SummaryListRow =
     SummaryListRow(
       key = label.toKey,
       value = Value(answer),
-      actions = call.map {
-        route =>
-          Actions(
-            items = List(
-              ActionItem(
-                content = messages("site.edit").toText,
-                href = route.url,
-                visuallyHiddenText = Some(messages(s"$prefix.change.hidden", args*)),
-                attributes = id.fold[Map[String, String]](Map.empty)(
-                  id => Map("id" -> id)
-                )
-              )
+      actions = call.map { route =>
+        Actions(
+          items = List(
+            ActionItem(
+              content = messages("site.edit").toText,
+              href = route.url,
+              visuallyHiddenText = Some(messages(s"$prefix.change.hidden", args*)),
+              attributes = id.fold[Map[String, String]](Map.empty)(id => Map("id" -> id))
             )
           )
+        )
       }
     )
 
