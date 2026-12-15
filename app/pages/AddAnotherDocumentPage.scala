@@ -30,4 +30,5 @@ case object AddAnotherDocumentPage extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherDocumentController.onPageLoad(userAnswers.lrn))
+
 }

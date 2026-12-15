@@ -32,12 +32,9 @@ object Document {
 
   def reads(`type`: DocumentType): Reads[Document] =
     val (codeField, descriptionField) = ("key", "value")
-    (
-      (__ \ codeField).read[String] and
-        (__ \ descriptionField).read[String]
-    )(
-      (code, description) => Document(`type`, code, description)
-    )
+    (__ \ codeField)
+      .read[String]
+      .and((__ \ descriptionField).read[String])((code, description) => Document(`type`, code, description))
 
   implicit val format: Format[Document] = Json.format[Document]
 

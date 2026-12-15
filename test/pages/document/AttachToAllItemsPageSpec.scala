@@ -33,26 +33,25 @@ class AttachToAllItemsPageSpec extends PageBehaviours {
     beRemovable[Boolean](AttachToAllItemsPage(documentIndex))
 
     "cleanup" - {
-      "must remove pages" in {
-        forAll(arbitrary[Boolean]) {
-          bool =>
-            val userAnswers = emptyUserAnswers
-              .setValue(InferredAttachToAllItemsPage(index), bool)
-              .setValue(TypePage(index), arbitrary[Document].sample.value)
-              .setValue(PreviousDocumentTypePage(index), arbitrary[Document].sample.value)
-              .setValue(DocumentDetailsSection(index), Json.obj("foo" -> "bar"))
+      "must remove pages" in
+        forAll(arbitrary[Boolean]) { bool =>
+          val userAnswers = emptyUserAnswers
+            .setValue(InferredAttachToAllItemsPage(index), bool)
+            .setValue(TypePage(index), arbitrary[Document].sample.value)
+            .setValue(PreviousDocumentTypePage(index), arbitrary[Document].sample.value)
+            .setValue(DocumentDetailsSection(index), Json.obj("foo" -> "bar"))
 
-            val result = userAnswers.setValue(AttachToAllItemsPage(index), bool)
+          val result = userAnswers.setValue(AttachToAllItemsPage(index), bool)
 
-            result.get(AttachToAllItemsPage(index)) mustBe defined
-            result.get(InferredAttachToAllItemsPage(index)) must not be defined
-            result.get(TypePage(index)) must not be defined
-            result.get(PreviousDocumentTypePage(index)) must not be defined
-            result.get(DocumentDetailsSection(index)) must not be defined
+          result.get(AttachToAllItemsPage(index)) mustBe defined
+          result.get(InferredAttachToAllItemsPage(index)) must not be defined
+          result.get(TypePage(index)) must not be defined
+          result.get(PreviousDocumentTypePage(index)) must not be defined
+          result.get(DocumentDetailsSection(index)) must not be defined
         }
-      }
     }
   }
+
 }
 
 class InferredAttachToAllItemsPageSpec extends PageBehaviours {
@@ -66,24 +65,23 @@ class InferredAttachToAllItemsPageSpec extends PageBehaviours {
     beRemovable[Boolean](InferredAttachToAllItemsPage(documentIndex))
 
     "cleanup" - {
-      "must remove pages" in {
-        forAll(arbitrary[Boolean]) {
-          bool =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AttachToAllItemsPage(index), bool)
-              .setValue(TypePage(index), arbitrary[Document].sample.value)
-              .setValue(PreviousDocumentTypePage(index), arbitrary[Document].sample.value)
-              .setValue(DocumentDetailsSection(index), Json.obj("foo" -> "bar"))
+      "must remove pages" in
+        forAll(arbitrary[Boolean]) { bool =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AttachToAllItemsPage(index), bool)
+            .setValue(TypePage(index), arbitrary[Document].sample.value)
+            .setValue(PreviousDocumentTypePage(index), arbitrary[Document].sample.value)
+            .setValue(DocumentDetailsSection(index), Json.obj("foo" -> "bar"))
 
-            val result = userAnswers.setValue(InferredAttachToAllItemsPage(index), bool)
+          val result = userAnswers.setValue(InferredAttachToAllItemsPage(index), bool)
 
-            result.get(InferredAttachToAllItemsPage(index)) mustBe defined
-            result.get(AttachToAllItemsPage(index)) must not be defined
-            result.get(TypePage(index)) must not be defined
-            result.get(PreviousDocumentTypePage(index)) must not be defined
-            result.get(DocumentDetailsSection(index)) must not be defined
+          result.get(InferredAttachToAllItemsPage(index)) mustBe defined
+          result.get(AttachToAllItemsPage(index)) must not be defined
+          result.get(TypePage(index)) must not be defined
+          result.get(PreviousDocumentTypePage(index)) must not be defined
+          result.get(DocumentDetailsSection(index)) must not be defined
         }
-      }
     }
   }
+
 }

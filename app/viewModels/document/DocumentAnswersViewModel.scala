@@ -47,5 +47,7 @@ object DocumentAnswersViewModel {
 
       new DocumentAnswersViewModel(Seq(section))
     }
+
   }
+
 }

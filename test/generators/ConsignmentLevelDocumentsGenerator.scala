@@ -26,7 +26,8 @@ import pages.external.{TransitOperationDeclarationTypePage, TransitOperationOffi
 trait ConsignmentLevelDocumentsGenerator {
   self: SpecBase & AppWithDefaultMockFixtures & Generators =>
 
-  private val numberOfPreviousAndSupportingDocuments: Int = frontendAppConfig.maxPreviousDocuments + frontendAppConfig.maxSupportingDocuments
+  private val numberOfPreviousAndSupportingDocuments: Int =
+    frontendAppConfig.maxPreviousDocuments + frontendAppConfig.maxSupportingDocuments
 
   val numberOfDocuments: Int = numberOfPreviousAndSupportingDocuments + frontendAppConfig.maxTransportDocuments
 
@@ -35,19 +36,18 @@ trait ConsignmentLevelDocumentsGenerator {
       .setValue(TransitOperationOfficeOfDeparturePage, arbitrary[CustomsOffice].sample.value)
       .setValue(TransitOperationDeclarationTypePage, arbitrary[String](arbitraryDeclarationType).sample.value)
 
-    (0 until numberOfDocuments).foldLeft(initialAnswers) {
-      (acc, i) =>
-        val ua = acc.setValue(AttachToAllItemsPage(Index(i)), true)
-        i match {
-          case it if 0 until frontendAppConfig.maxPreviousDocuments contains it =>
-            ua
-              .setValue(TypePage(Index(i)), arbitrary[Document](arbitraryPreviousDocument).sample.value)
-              .setValue(PreviousDocumentTypePage(Index(i)), arbitrary[Document](arbitraryPreviousDocument).sample.value)
-          case it if frontendAppConfig.maxPreviousDocuments until numberOfPreviousAndSupportingDocuments contains it =>
-            ua.setValue(TypePage(Index(i)), arbitrary[Document](arbitrarySupportDocument).sample.value)
-          case it if numberOfPreviousAndSupportingDocuments until numberOfDocuments contains it =>
-            ua.setValue(TypePage(Index(i)), arbitrary[Document](arbitraryTransportDocument).sample.value)
-        }
+    (0 until numberOfDocuments).foldLeft(initialAnswers) { (acc, i) =>
+      val ua = acc.setValue(AttachToAllItemsPage(Index(i)), true)
+      i match {
+        case it if 0 until frontendAppConfig.maxPreviousDocuments contains it =>
+          ua
+            .setValue(TypePage(Index(i)), arbitrary[Document](arbitraryPreviousDocument).sample.value)
+            .setValue(PreviousDocumentTypePage(Index(i)), arbitrary[Document](arbitraryPreviousDocument).sample.value)
+        case it if frontendAppConfig.maxPreviousDocuments until numberOfPreviousAndSupportingDocuments contains it =>
+          ua.setValue(TypePage(Index(i)), arbitrary[Document](arbitrarySupportDocument).sample.value)
+        case it if numberOfPreviousAndSupportingDocuments until numberOfDocuments contains it =>
+          ua.setValue(TypePage(Index(i)), arbitrary[Document](arbitraryTransportDocument).sample.value)
+      }
     }
   }
 

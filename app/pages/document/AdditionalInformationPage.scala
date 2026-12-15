@@ -31,4 +31,5 @@ case class AdditionalInformationPage(documentIndex: Index) extends QuestionPage[
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AdditionalInformationController.onPageLoad(userAnswers.lrn, mode, documentIndex))
+
 }

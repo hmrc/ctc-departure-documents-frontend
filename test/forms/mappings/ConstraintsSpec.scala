@@ -27,7 +27,12 @@ import play.api.data.validation.{Invalid, Valid}
 
 import java.time.LocalDate
 
-class ConstraintsSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators with Constraints {
+class ConstraintsSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators
+    with Constraints {
 
   "firstError" - {
 
@@ -138,10 +143,9 @@ class ConstraintsSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
         date <- datesBetween(LocalDate.of(2000, 1, 1), max)
       } yield (max, date)
 
-      forAll(gen) {
-        case (max, date) =>
-          val result = maxDate(max, "error.future")(date)
-          result mustEqual Valid
+      forAll(gen) { case (max, date) =>
+        val result = maxDate(max, "error.future")(date)
+        result mustEqual Valid
       }
     }
 
@@ -152,10 +156,9 @@ class ConstraintsSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
         date <- datesBetween(max.plusDays(1), LocalDate.of(3000, 1, 2))
       } yield (max, date)
 
-      forAll(gen) {
-        case (max, date) =>
-          val result = maxDate(max, "error.future", "foo")(date)
-          result mustEqual Invalid("error.future", "foo")
+      forAll(gen) { case (max, date) =>
+        val result = maxDate(max, "error.future", "foo")(date)
+        result mustEqual Invalid("error.future", "foo")
       }
     }
   }
@@ -169,10 +172,9 @@ class ConstraintsSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
         date <- datesBetween(min, LocalDate.of(3000, 1, 1))
       } yield (min, date)
 
-      forAll(gen) {
-        case (min, date) =>
-          val result = minDate(min, "error.past", "foo")(date)
-          result mustEqual Valid
+      forAll(gen) { case (min, date) =>
+        val result = minDate(min, "error.past", "foo")(date)
+        result mustEqual Valid
       }
     }
 
@@ -183,10 +185,9 @@ class ConstraintsSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
         date <- datesBetween(LocalDate.of(2000, 1, 1), min.minusDays(1))
       } yield (min, date)
 
-      forAll(gen) {
-        case (min, date) =>
-          val result = minDate(min, "error.past", "foo")(date)
-          result mustEqual Invalid("error.past", "foo")
+      forAll(gen) { case (min, date) =>
+        val result = minDate(min, "error.past", "foo")(date)
+        result mustEqual Invalid("error.past", "foo")
       }
     }
   }
@@ -194,113 +195,114 @@ class ConstraintsSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
   "maxLimit" - {
 
     "must return Valid" - {
-      "when adding a consignment-level previous document won't take me over the limit" in {
+      "when adding a consignment-level previous document won't take me over the limit" in
         forAll(
           Gen.choose(0, frontendAppConfig.maxPreviousDocuments - 1),
           arbitrary[Document](arbitraryPreviousDocument)
-        ) {
-          (numberOfPreviousDocuments, document) =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(numberOfPreviousDocuments, 0, 0, 0)
-            val result                    = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Valid
+        ) { (numberOfPreviousDocuments, document) =>
+          val consignmentLevelDocuments = ConsignmentLevelDocuments(numberOfPreviousDocuments, 0, 0, 0)
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Valid
         }
-      }
 
-      "when adding a consignment-level supporting document won't take me over the limit" in {
+      "when adding a consignment-level supporting document won't take me over the limit" in
         forAll(
           Gen.choose(0, frontendAppConfig.maxSupportingDocuments - 1),
           arbitrary[Document](arbitrarySupportDocument)
-        ) {
-          (numberOfSupportingDocuments, document) =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(0, numberOfSupportingDocuments, 0, 0)
-            val result                    = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Valid
+        ) { (numberOfSupportingDocuments, document) =>
+          val consignmentLevelDocuments = ConsignmentLevelDocuments(0, numberOfSupportingDocuments, 0, 0)
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Valid
         }
-      }
 
-      "when adding a consignment-level transport document won't take me over the limit" in {
+      "when adding a consignment-level transport document won't take me over the limit" in
         forAll(
           Gen.choose(0, frontendAppConfig.maxTransportDocuments - 1),
           arbitrary[Document](arbitraryTransportDocument)
-        ) {
-          (numberOfTransportDocuments, document) =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, numberOfTransportDocuments, 0)
-            val result                    = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Valid
+        ) { (numberOfTransportDocuments, document) =>
+          val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, numberOfTransportDocuments, 0)
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Valid
         }
-      }
 
-      "when adding a consignment-level previousExport document won't take me over the limit" in {
+      "when adding a consignment-level previousExport document won't take me over the limit" in
         forAll(
           Gen.choose(0, frontendAppConfig.maxPreviousExportDocuments - 1),
           arbitrary[Document](arbitraryPreviousExportDocument)
-        ) {
-          (numberOfPreviousExportDocuments, document) =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, 0, numberOfPreviousExportDocuments)
-            val result                    = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Valid
+        ) { (numberOfPreviousExportDocuments, document) =>
+          val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, 0, numberOfPreviousExportDocuments)
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Valid
         }
-      }
 
-      "when adding a non-consignment-level document" in {
-        forAll(arbitrary[Document]) {
-          document =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(
-              frontendAppConfig.maxPreviousDocuments,
-              frontendAppConfig.maxSupportingDocuments,
-              frontendAppConfig.maxTransportDocuments,
-              frontendAppConfig.maxPreviousExportDocuments
-            )
-            val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = false, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Valid
+      "when adding a non-consignment-level document" in
+        forAll(arbitrary[Document]) { document =>
+          val consignmentLevelDocuments = ConsignmentLevelDocuments(
+            frontendAppConfig.maxPreviousDocuments,
+            frontendAppConfig.maxSupportingDocuments,
+            frontendAppConfig.maxTransportDocuments,
+            frontendAppConfig.maxPreviousExportDocuments
+          )
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = false, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Valid
         }
-      }
     }
 
     "must return Invalid" - {
-      "when adding a consignment-level previous document will take me over the limit" in {
+      "when adding a consignment-level previous document will take me over the limit" in
         forAll(
           arbitrary[Document](arbitraryPreviousDocument)
-        ) {
-          document =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(frontendAppConfig.maxPreviousDocuments, 0, 0, 0)
-            val result                    = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Invalid("error.maxLimitReached")
+        ) { document =>
+          val consignmentLevelDocuments = ConsignmentLevelDocuments(frontendAppConfig.maxPreviousDocuments, 0, 0, 0)
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Invalid("error.maxLimitReached")
         }
-      }
 
-      "when adding a consignment-level supporting document will take me over the limit" in {
+      "when adding a consignment-level supporting document will take me over the limit" in
         forAll(
           arbitrary[Document](arbitrarySupportDocument)
-        ) {
-          document =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(0, frontendAppConfig.maxSupportingDocuments, 0, 0)
-            val result                    = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Invalid("error.maxLimitReached")
+        ) { document =>
+          val consignmentLevelDocuments = ConsignmentLevelDocuments(0, frontendAppConfig.maxSupportingDocuments, 0, 0)
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Invalid("error.maxLimitReached")
         }
-      }
 
-      "when adding a consignment-level transport document will take me over the limit" in {
+      "when adding a consignment-level transport document will take me over the limit" in
         forAll(
           arbitrary[Document](arbitraryTransportDocument)
-        ) {
-          document =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, frontendAppConfig.maxTransportDocuments, 0)
-            val result                    = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Invalid("error.maxLimitReached")
+        ) { document =>
+          val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, frontendAppConfig.maxTransportDocuments, 0)
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Invalid("error.maxLimitReached")
         }
-      }
 
-      "when adding a consignment-level previousExport document will take me over the limit" in {
+      "when adding a consignment-level previousExport document will take me over the limit" in
         forAll(
           arbitrary[Document](arbitraryPreviousExportDocument)
-        ) {
-          document =>
-            val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, 0, frontendAppConfig.maxPreviousExportDocuments)
-            val result                    = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(frontendAppConfig)(document)
-            result mustEqual Invalid("error.maxLimitReached")
+        ) { document =>
+          val consignmentLevelDocuments =
+            ConsignmentLevelDocuments(0, 0, 0, frontendAppConfig.maxPreviousExportDocuments)
+          val result = maxLimit(consignmentLevelDocuments, attachedToAllItems = true, "error.maxLimitReached")(
+            frontendAppConfig
+          )(document)
+          result mustEqual Invalid("error.maxLimitReached")
         }
-      }
     }
   }
 
@@ -321,4 +323,5 @@ class ConstraintsSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
       result mustEqual Invalid("error.unique")
     }
   }
+
 }

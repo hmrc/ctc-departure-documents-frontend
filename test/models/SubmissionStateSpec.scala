@@ -30,51 +30,36 @@ class SubmissionStateSpec extends AnyFreeSpec with Generators with Matchers with
   "submissionState" - {
 
     "must deserialise" - {
-      "when json in expected shape" in {
-        forAll(arbitrary[SubmissionState]) {
-          state =>
-            val result = JsString(state.asString).validate[SubmissionState]
-            result.get.mustEqual(state)
+      "when json in expected shape" in
+        forAll(arbitrary[SubmissionState]) { state =>
+          val result = JsString(state.asString).validate[SubmissionState]
+          result.get.mustEqual(state)
         }
-      }
     }
 
     "must fail to deserialise" - {
-      "when json in unexpected shape" in {
-        forAll(nonEmptyString) {
-          value =>
-            val result = JsString(value).validate[SubmissionState]
-            result.mustBe(a[JsError])
+      "when json in unexpected shape" in
+        forAll(nonEmptyString) { value =>
+          val result = JsString(value).validate[SubmissionState]
+          result.mustBe(a[JsError])
         }
-      }
     }
 
-    "must serialise" in {
-      forAll(arbitrary[SubmissionState]) {
-        state =>
-          Json.toJson(state) mustEqual JsString(state.asString)
-      }
-    }
+    "must serialise" in
+      forAll(arbitrary[SubmissionState])(state => Json.toJson(state) mustEqual JsString(state.asString))
 
     "taskStatus" - {
 
-      "when status is non amendment" in {
+      "when status is non amendment" in
         forAll(
           arbitrary[SubmissionState](arbitraryNonAmendmentSubmissionState)
-        ) {
-          state =>
-            state.taskStatus mustEqual TaskStatus.Completed
-        }
-      }
+        )(state => state.taskStatus mustEqual TaskStatus.Completed)
 
-      "when status is amendment" in {
+      "when status is amendment" in
         forAll(
           arbitrary[SubmissionState](arbitraryAmendmentSubmissionState)
-        ) {
-          state =>
-            state.taskStatus mustEqual TaskStatus.Amended
-        }
-      }
+        )(state => state.taskStatus mustEqual TaskStatus.Amended)
     }
   }
+
 }

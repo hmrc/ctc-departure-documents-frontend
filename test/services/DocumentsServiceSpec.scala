@@ -36,7 +36,7 @@ class DocumentsServiceSpec extends SpecBase with AppWithDefaultMockFixtures with
   private val transportDocument                            = Document(Transport, "N741", "Master airwaybill")
   private val supportingDocument                           = Document(Support, "C673", "Catch certificate")
   private val previousDocument                             = Document(Previous, "C605", "Information sheet INF3")
-  private val previousDocumentExport                       = Document(PreviousExport, "N830", "Goods declaration for exportation")
+  private val previousDocumentExport = Document(PreviousExport, "N830", "Goods declaration for exportation")
 
   override def beforeEach(): Unit = {
     reset(mockRefDataConnector)
@@ -84,4 +84,5 @@ class DocumentsServiceSpec extends SpecBase with AppWithDefaultMockFixtures with
       }
     }
   }
+
 }

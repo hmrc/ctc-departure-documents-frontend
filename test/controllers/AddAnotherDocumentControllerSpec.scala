@@ -36,7 +36,11 @@ import viewModels.AddAnotherDocumentViewModel
 import viewModels.AddAnotherDocumentViewModel.AddAnotherDocumentViewModelProvider
 import views.html.AddAnotherDocumentView
 
-class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddAnotherDocumentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -187,7 +191,9 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.document.routes.AttachToAllItemsController.onPageLoad(lrn, NormalMode, Index(viewModel.count)).url
+            controllers.document.routes.AttachToAllItemsController
+              .onPageLoad(lrn, NormalMode, Index(viewModel.count))
+              .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
@@ -268,4 +274,5 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

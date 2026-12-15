@@ -32,144 +32,129 @@ class ConsignmentLevelDocumentsSpec extends SpecBase with ScalaCheckPropertyChec
 
       "when there is a previous document" - {
 
-        val pageGen = Gen.oneOf((documentIndex: Index) => TypePage(documentIndex), (documentIndex: Index) => PreviousDocumentTypePage(documentIndex))
+        val pageGen = Gen.oneOf(
+          (documentIndex: Index) => TypePage(documentIndex),
+          (documentIndex: Index) => PreviousDocumentTypePage(documentIndex)
+        )
 
-        "at item level" in {
-          forAll(pageGen, arbitrary[Document](arbitraryPreviousDocument)) {
-            (typePage, document) =>
+        "at item level" in
+          forAll(pageGen, arbitrary[Document](arbitraryPreviousDocument)) { (typePage, document) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AttachToAllItemsPage(index), false)
+              .setValue(typePage(index), document)
+
+            val result = ConsignmentLevelDocuments.apply(userAnswers)
+            result.previous mustEqual 0
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
+          }
+
+        "at consignment level" - {
+          "when index not provided" in
+            forAll(pageGen, arbitrary[Document](arbitraryPreviousDocument)) { (typePage, document) =>
               val userAnswers = emptyUserAnswers
-                .setValue(AttachToAllItemsPage(index), false)
+                .setValue(AttachToAllItemsPage(index), true)
                 .setValue(typePage(index), document)
 
               val result = ConsignmentLevelDocuments.apply(userAnswers)
+              result.previous mustEqual 1
+              result.supporting mustEqual 0
+              result.transport mustEqual 0
+            }
+
+          "when filtering out current index (to allow an amend)" in
+            forAll(pageGen, arbitrary[Document](arbitraryPreviousDocument)) { (typePage, document) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(AttachToAllItemsPage(index), true)
+                .setValue(typePage(index), document)
+
+              val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
               result.previous mustEqual 0
               result.supporting mustEqual 0
               result.transport mustEqual 0
-          }
-        }
-
-        "at consignment level" - {
-          "when index not provided" in {
-            forAll(pageGen, arbitrary[Document](arbitraryPreviousDocument)) {
-              (typePage, document) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AttachToAllItemsPage(index), true)
-                  .setValue(typePage(index), document)
-
-                val result = ConsignmentLevelDocuments.apply(userAnswers)
-                result.previous mustEqual 1
-                result.supporting mustEqual 0
-                result.transport mustEqual 0
             }
-          }
-
-          "when filtering out current index (to allow an amend)" in {
-            forAll(pageGen, arbitrary[Document](arbitraryPreviousDocument)) {
-              (typePage, document) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AttachToAllItemsPage(index), true)
-                  .setValue(typePage(index), document)
-
-                val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
-                result.previous mustEqual 0
-                result.supporting mustEqual 0
-                result.transport mustEqual 0
-            }
-          }
         }
       }
 
       "when there is a supporting document" - {
 
-        "at item level" in {
-          forAll(arbitrary[Document](arbitrarySupportDocument)) {
-            document =>
+        "at item level" in
+          forAll(arbitrary[Document](arbitrarySupportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AttachToAllItemsPage(index), false)
+              .setValue(TypePage(index), document)
+
+            val result = ConsignmentLevelDocuments.apply(userAnswers)
+            result.previous mustEqual 0
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
+          }
+
+        "at consignment level" - {
+          "when index not provided" in
+            forAll(arbitrary[Document](arbitrarySupportDocument)) { document =>
               val userAnswers = emptyUserAnswers
-                .setValue(AttachToAllItemsPage(index), false)
+                .setValue(AttachToAllItemsPage(index), true)
                 .setValue(TypePage(index), document)
 
               val result = ConsignmentLevelDocuments.apply(userAnswers)
               result.previous mustEqual 0
+              result.supporting mustEqual 1
+              result.transport mustEqual 0
+            }
+
+          "when filtering out current index (to allow an amend)" in
+            forAll(arbitrary[Document](arbitrarySupportDocument)) { document =>
+              val userAnswers = emptyUserAnswers
+                .setValue(AttachToAllItemsPage(index), true)
+                .setValue(TypePage(index), document)
+
+              val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
+              result.previous mustEqual 0
               result.supporting mustEqual 0
               result.transport mustEqual 0
-          }
-        }
-
-        "at consignment level" - {
-          "when index not provided" in {
-            forAll(arbitrary[Document](arbitrarySupportDocument)) {
-              document =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AttachToAllItemsPage(index), true)
-                  .setValue(TypePage(index), document)
-
-                val result = ConsignmentLevelDocuments.apply(userAnswers)
-                result.previous mustEqual 0
-                result.supporting mustEqual 1
-                result.transport mustEqual 0
             }
-          }
-
-          "when filtering out current index (to allow an amend)" in {
-            forAll(arbitrary[Document](arbitrarySupportDocument)) {
-              document =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AttachToAllItemsPage(index), true)
-                  .setValue(TypePage(index), document)
-
-                val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
-                result.previous mustEqual 0
-                result.supporting mustEqual 0
-                result.transport mustEqual 0
-            }
-          }
         }
       }
 
       "when there is a transport document" - {
 
-        "at item level" in {
-          forAll(arbitrary[Document](arbitraryTransportDocument)) {
-            document =>
+        "at item level" in
+          forAll(arbitrary[Document](arbitraryTransportDocument)) { document =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AttachToAllItemsPage(index), false)
+              .setValue(TypePage(index), document)
+
+            val result = ConsignmentLevelDocuments.apply(userAnswers)
+            result.previous mustEqual 0
+            result.supporting mustEqual 0
+            result.transport mustEqual 0
+          }
+
+        "at consignment level" - {
+          "when index not provided" in
+            forAll(arbitrary[Document](arbitraryTransportDocument)) { document =>
               val userAnswers = emptyUserAnswers
-                .setValue(AttachToAllItemsPage(index), false)
+                .setValue(AttachToAllItemsPage(index), true)
                 .setValue(TypePage(index), document)
 
               val result = ConsignmentLevelDocuments.apply(userAnswers)
               result.previous mustEqual 0
               result.supporting mustEqual 0
+              result.transport mustEqual 1
+            }
+
+          "when filtering out current index (to allow an amend)" in
+            forAll(arbitrary[Document](arbitraryTransportDocument)) { document =>
+              val userAnswers = emptyUserAnswers
+                .setValue(AttachToAllItemsPage(index), true)
+                .setValue(TypePage(index), document)
+
+              val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
+              result.previous mustEqual 0
+              result.supporting mustEqual 0
               result.transport mustEqual 0
-          }
-        }
-
-        "at consignment level" - {
-          "when index not provided" in {
-            forAll(arbitrary[Document](arbitraryTransportDocument)) {
-              document =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AttachToAllItemsPage(index), true)
-                  .setValue(TypePage(index), document)
-
-                val result = ConsignmentLevelDocuments.apply(userAnswers)
-                result.previous mustEqual 0
-                result.supporting mustEqual 0
-                result.transport mustEqual 1
             }
-          }
-
-          "when filtering out current index (to allow an amend)" in {
-            forAll(arbitrary[Document](arbitraryTransportDocument)) {
-              document =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AttachToAllItemsPage(index), true)
-                  .setValue(TypePage(index), document)
-
-                val result = ConsignmentLevelDocuments.apply(userAnswers, Some(index))
-                result.previous mustEqual 0
-                result.supporting mustEqual 0
-                result.transport mustEqual 0
-            }
-          }
         }
       }
     }

@@ -27,7 +27,11 @@ import pages.document.*
 import pages.external.{TransitOperationDeclarationTypePage, TransitOperationOfficeOfDeparturePage}
 import viewModels.ListItem
 
-class DocumentsAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DocumentsAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "DocumentsAnswersHelper" - {
 
@@ -44,185 +48,181 @@ class DocumentsAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
 
       "when user answers populated with complete documents" - {
         "when Type page is populated" - {
-          "must return list items with remove links" in {
+          "must return list items with remove links" in
             forAll(
               arbitrary[CustomsOffice](arbitraryXiCustomsOffice),
               arbitrary[String](arbitraryDeclarationType),
               arbitrary[Boolean],
               arbitrary[Document](arbitraryTransportDocument),
               nonEmptyString
-            ) {
-              (xiCustomsOffice, declarationType, attachToAllItems, document, referenceNumber) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TransitOperationOfficeOfDeparturePage, xiCustomsOffice)
-                  .setValue(TransitOperationDeclarationTypePage, declarationType)
-                  .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
-                  .setValue(TypePage(Index(0)), document)
-                  .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
+            ) { (xiCustomsOffice, declarationType, attachToAllItems, document, referenceNumber) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(TransitOperationOfficeOfDeparturePage, xiCustomsOffice)
+                .setValue(TransitOperationDeclarationTypePage, declarationType)
+                .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
+                .setValue(TypePage(Index(0)), document)
+                .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
 
-                val helper = new DocumentsAnswersHelper(userAnswers)
+              val helper = new DocumentsAnswersHelper(userAnswers)
 
-                helper.listItems mustEqual Seq(
-                  Right(
-                    ListItem(
-                      name = s"$document - $referenceNumber",
-                      changeUrl = routes.DocumentAnswersController.onPageLoad(userAnswers.lrn, documentIndex).url,
-                      removeUrl = Some(routes.RemoveDocumentController.onPageLoad(lrn, documentIndex).url)
-                    )
+              helper.listItems mustEqual Seq(
+                Right(
+                  ListItem(
+                    name = s"$document - $referenceNumber",
+                    changeUrl = routes.DocumentAnswersController.onPageLoad(userAnswers.lrn, documentIndex).url,
+                    removeUrl = Some(routes.RemoveDocumentController.onPageLoad(lrn, documentIndex).url)
                   )
                 )
+              )
             }
-          }
 
           "when Previous Type page is populated" - {
-            "must return list items with remove links" in {
+            "must return list items with remove links" in
               forAll(
                 arbitrary[CustomsOffice](arbitraryGbCustomsOffice),
                 arbitrary[String](arbitraryT2OrT2FDeclarationType),
                 arbitrary[Boolean],
                 arbitrary[Document](arbitraryPreviousDocument),
                 nonEmptyString
-              ) {
-                (gbCustomsOffice, declarationType, attachToAllItems, previousDocument, referenceNumber) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(TransitOperationOfficeOfDeparturePage, gbCustomsOffice)
-                    .setValue(TransitOperationDeclarationTypePage, declarationType)
-                    .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
-                    .setValue(PreviousDocumentTypePage(Index(0)), previousDocument)
-                    .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
-                    .setValue(AddAdditionalInformationYesNoPage(Index(0)), false)
+              ) { (gbCustomsOffice, declarationType, attachToAllItems, previousDocument, referenceNumber) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(TransitOperationOfficeOfDeparturePage, gbCustomsOffice)
+                  .setValue(TransitOperationDeclarationTypePage, declarationType)
+                  .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
+                  .setValue(PreviousDocumentTypePage(Index(0)), previousDocument)
+                  .setValue(DocumentReferenceNumberPage(Index(0)), referenceNumber)
+                  .setValue(AddAdditionalInformationYesNoPage(Index(0)), false)
 
-                  val helper = new DocumentsAnswersHelper(userAnswers)
+                val helper = new DocumentsAnswersHelper(userAnswers)
 
-                  helper.listItems mustEqual Seq(
-                    Right(
-                      ListItem(
-                        name = s"$previousDocument - $referenceNumber",
-                        changeUrl = routes.DocumentAnswersController.onPageLoad(userAnswers.lrn, Index(0)).url,
-                        removeUrl = None
-                      )
+                helper.listItems mustEqual Seq(
+                  Right(
+                    ListItem(
+                      name = s"$previousDocument - $referenceNumber",
+                      changeUrl = routes.DocumentAnswersController.onPageLoad(userAnswers.lrn, Index(0)).url,
+                      removeUrl = None
                     )
                   )
+                )
               }
-            }
           }
         }
 
         "when user answers populated with an in progress document" - {
           "when Type page is unpopulated" - {
-            "must return list items with remove links" in {
+            "must return list items with remove links" in
               forAll(
                 arbitrary[CustomsOffice](arbitraryXiCustomsOffice),
                 arbitrary[String](arbitraryDeclarationType),
                 arbitrary[Boolean]
-              ) {
-                (xiCustomsOffice, declarationType, attachToAllItems) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(TransitOperationOfficeOfDeparturePage, xiCustomsOffice)
-                    .setValue(TransitOperationDeclarationTypePage, declarationType)
-                    .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
+              ) { (xiCustomsOffice, declarationType, attachToAllItems) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(TransitOperationOfficeOfDeparturePage, xiCustomsOffice)
+                  .setValue(TransitOperationDeclarationTypePage, declarationType)
+                  .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
 
-                  val helper = new DocumentsAnswersHelper(userAnswers)
+                val helper = new DocumentsAnswersHelper(userAnswers)
 
-                  helper.listItems mustEqual Seq(
-                    Left(
-                      ListItem(
-                        name = "Document 1",
-                        changeUrl = controllers.document.routes.TypeController.onPageLoad(userAnswers.lrn, NormalMode, Index(0)).url,
-                        removeUrl = Some(routes.RemoveDocumentController.onPageLoad(lrn, Index(0)).url)
-                      )
+                helper.listItems mustEqual Seq(
+                  Left(
+                    ListItem(
+                      name = "Document 1",
+                      changeUrl = controllers.document.routes.TypeController
+                        .onPageLoad(userAnswers.lrn, NormalMode, Index(0))
+                        .url,
+                      removeUrl = Some(routes.RemoveDocumentController.onPageLoad(lrn, Index(0)).url)
                     )
                   )
+                )
               }
-            }
           }
 
           "when Previous Type page is unpopulated" - {
-            "must return list items with remove links" in {
+            "must return list items with remove links" in
               forAll(
                 arbitrary[CustomsOffice](arbitraryGbCustomsOffice),
                 arbitrary[String](arbitraryT2OrT2FDeclarationType),
                 arbitrary[Boolean]
-              ) {
-                (gbCustomsOffice, declarationType, attachToAllItems) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(TransitOperationDeclarationTypePage, declarationType)
-                    .setValue(TransitOperationOfficeOfDeparturePage, gbCustomsOffice)
-                    .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
+              ) { (gbCustomsOffice, declarationType, attachToAllItems) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(TransitOperationDeclarationTypePage, declarationType)
+                  .setValue(TransitOperationOfficeOfDeparturePage, gbCustomsOffice)
+                  .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
 
-                  val helper = new DocumentsAnswersHelper(userAnswers)
+                val helper = new DocumentsAnswersHelper(userAnswers)
 
-                  helper.listItems mustEqual Seq(
-                    Left(
-                      ListItem(
-                        name = "Document 1",
-                        changeUrl = controllers.document.routes.PreviousDocumentTypeController.onPageLoad(userAnswers.lrn, NormalMode, Index(0)).url,
-                        removeUrl = None
-                      )
+                helper.listItems mustEqual Seq(
+                  Left(
+                    ListItem(
+                      name = "Document 1",
+                      changeUrl = controllers.document.routes.PreviousDocumentTypeController
+                        .onPageLoad(userAnswers.lrn, NormalMode, Index(0))
+                        .url,
+                      removeUrl = None
                     )
                   )
+                )
               }
-            }
           }
 
           "when Type page is populated" - {
-            "must return list items with remove links" in {
+            "must return list items with remove links" in
               forAll(
                 arbitrary[CustomsOffice](arbitraryXiCustomsOffice),
                 arbitrary[String](arbitraryDeclarationType),
                 arbitrary[Boolean],
                 arbitrary[Document]
-              ) {
-                (xiCustomsOffice, declarationType, attachToAllItems, document) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(TransitOperationOfficeOfDeparturePage, xiCustomsOffice)
-                    .setValue(TransitOperationDeclarationTypePage, declarationType)
-                    .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
-                    .setValue(TypePage(Index(0)), document)
+              ) { (xiCustomsOffice, declarationType, attachToAllItems, document) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(TransitOperationOfficeOfDeparturePage, xiCustomsOffice)
+                  .setValue(TransitOperationDeclarationTypePage, declarationType)
+                  .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
+                  .setValue(TypePage(Index(0)), document)
 
-                  val helper = new DocumentsAnswersHelper(userAnswers)
+                val helper = new DocumentsAnswersHelper(userAnswers)
 
-                  helper.listItems mustEqual Seq(
-                    Left(
-                      ListItem(
-                        name = document.toString,
-                        changeUrl = controllers.document.routes.DocumentReferenceNumberController.onPageLoad(userAnswers.lrn, NormalMode, Index(0)).url,
-                        removeUrl = Some(routes.RemoveDocumentController.onPageLoad(lrn, Index(0)).url)
-                      )
+                helper.listItems mustEqual Seq(
+                  Left(
+                    ListItem(
+                      name = document.toString,
+                      changeUrl = controllers.document.routes.DocumentReferenceNumberController
+                        .onPageLoad(userAnswers.lrn, NormalMode, Index(0))
+                        .url,
+                      removeUrl = Some(routes.RemoveDocumentController.onPageLoad(lrn, Index(0)).url)
                     )
                   )
+                )
               }
-            }
           }
 
           "when Previous Type page is populated" - {
-            "must return list items with remove links" in {
+            "must return list items with remove links" in
               forAll(
                 arbitrary[CustomsOffice](arbitraryGbCustomsOffice),
                 arbitrary[String](arbitraryT2OrT2FDeclarationType),
                 arbitrary[Boolean],
                 arbitrary[Document](arbitraryPreviousDocument)
-              ) {
-                (gbCustomsOffice, declarationType, attachToAllItems, previousDocument) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(TransitOperationDeclarationTypePage, declarationType)
-                    .setValue(TransitOperationOfficeOfDeparturePage, gbCustomsOffice)
-                    .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
-                    .setValue(PreviousDocumentTypePage(Index(0)), previousDocument)
+              ) { (gbCustomsOffice, declarationType, attachToAllItems, previousDocument) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(TransitOperationDeclarationTypePage, declarationType)
+                  .setValue(TransitOperationOfficeOfDeparturePage, gbCustomsOffice)
+                  .setValue(AttachToAllItemsPage(Index(0)), attachToAllItems)
+                  .setValue(PreviousDocumentTypePage(Index(0)), previousDocument)
 
-                  val helper = new DocumentsAnswersHelper(userAnswers)
+                val helper = new DocumentsAnswersHelper(userAnswers)
 
-                  helper.listItems mustEqual Seq(
-                    Left(
-                      ListItem(
-                        name = previousDocument.toString,
-                        changeUrl = controllers.document.routes.DocumentReferenceNumberController.onPageLoad(userAnswers.lrn, NormalMode, Index(0)).url,
-                        removeUrl = None
-                      )
+                helper.listItems mustEqual Seq(
+                  Left(
+                    ListItem(
+                      name = previousDocument.toString,
+                      changeUrl = controllers.document.routes.DocumentReferenceNumberController
+                        .onPageLoad(userAnswers.lrn, NormalMode, Index(0))
+                        .url,
+                      removeUrl = None
                     )
                   )
+                )
               }
-            }
           }
         }
       }

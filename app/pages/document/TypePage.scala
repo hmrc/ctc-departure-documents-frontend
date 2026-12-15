@@ -30,4 +30,5 @@ case class TypePage(documentIndex: Index) extends DocumentTypePage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.TypeController.onPageLoad(userAnswers.lrn, mode, documentIndex))
+
 }

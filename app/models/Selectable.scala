@@ -23,14 +23,16 @@ trait Selectable {
 
   def toSelectItem(selected: Boolean = false): SelectItem =
     SelectItem(Some(value), this.toString, selected)
+
 }
 
 object Selectable {
 
   implicit class Selectables(selectables: Seq[Selectable]) {
 
-    def toSelectItems(selectedValue: Option[Selectable]): Seq[SelectItem] = selectables.map(
-      x => x.toSelectItem(selectedValue.contains(x))
-    )
+    def toSelectItems(selectedValue: Option[Selectable]): Seq[SelectItem] =
+      selectables.map(x => x.toSelectItem(selectedValue.contains(x)))
+
   }
+
 }

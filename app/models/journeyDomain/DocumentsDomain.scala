@@ -33,9 +33,8 @@ object DocumentsDomain {
     (
       TransitOperationOfficeOfDeparturePage.reader,
       TransitOperationDeclarationTypePage.reader
-    ).to {
-      case (officeOfDeparture, declarationType) =>
-        Read.apply(officeOfDeparture.isInGB && Seq(T2, T2F).contains(declarationType))
+    ).to { case (officeOfDeparture, declarationType) =>
+      Read.apply(officeOfDeparture.isInGB && Seq(T2, T2F).contains(declarationType))
     }
 
   implicit def userAnswersReader: UserAnswersReader[DocumentsDomain] = {
@@ -60,4 +59,5 @@ object DocumentsDomain {
 
     documentsReader.map(DocumentsDomain.apply).apply(Nil)
   }
+
 }

@@ -42,4 +42,5 @@ case class AddLineItemNumberYesNoPage(documentIndex: Index) extends QuestionPage
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddLineItemNumberYesNoController.onPageLoad(userAnswers.lrn, mode, documentIndex))
+
 }

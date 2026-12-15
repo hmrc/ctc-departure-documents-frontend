@@ -35,7 +35,9 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpClientV2) extends Logging {
 
-  private def get[T](url: URL)(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Responses[T]] =
+  private def get[T](
+      url: URL
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Responses[T]] =
     http
       .get(url)
       .setHeader(HeaderNames.Accept -> s"application/vnd.hmrc.2.0+json")
@@ -82,11 +84,14 @@ class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpCli
           logger.warn(s"[ReferenceDataConnector][responseHandlerGeneric] Reference data call returned $e")
           Left(Exception(s"[ReferenceDataConnector][responseHandlerGeneric] $e - ${response.body}"))
       }
+
 }
 
 object ReferenceDataConnector {
 
   type Responses[T] = Either[Exception, NonEmptySet[T]]
 
-  class NoReferenceDataFoundException(url: String) extends Exception(s"The reference data call was successful but the response body is empty: $url")
+  class NoReferenceDataFoundException(url: String)
+      extends Exception(s"The reference data call was successful but the response body is empty: $url")
+
 }

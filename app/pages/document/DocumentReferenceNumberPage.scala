@@ -31,4 +31,5 @@ case class DocumentReferenceNumberPage(documentIndex: Index) extends QuestionPag
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.DocumentReferenceNumberController.onPageLoad(userAnswers.lrn, mode, documentIndex))
+
 }

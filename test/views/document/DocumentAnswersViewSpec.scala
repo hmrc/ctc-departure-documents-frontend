@@ -31,17 +31,17 @@ class DocumentAnswersViewSpec extends CheckYourAnswersViewBehaviours {
 
   override def view: HtmlFormat.Appendable = viewWithSections(sections)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Documents")
+  behave.like(pageWithSectionCaption("Documents"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(routes.DocumentAnswersController.onSubmit(lrn, index).url)
+  behave.like(pageWithFormAction(routes.DocumentAnswersController.onSubmit(lrn, index).url))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -25,7 +25,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.document.*
 
-class DocumentAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DocumentAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val mode: Mode = CheckMode
 
@@ -71,26 +75,24 @@ class DocumentAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures
       }
 
       "must return Some(Row)" - {
-        "when Type page is defined" in {
-          forAll(arbitrary[Document]) {
-            document =>
-              val answers = emptyUserAnswers.setValue(TypePage(documentIndex), document)
+        "when Type page is defined" in
+          forAll(arbitrary[Document]) { document =>
+            val answers = emptyUserAnswers.setValue(TypePage(documentIndex), document)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.documentType.get
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.documentType.get
 
-              result.key.value mustEqual "Document type"
-              result.value.value mustEqual document.toString
+            result.key.value mustEqual "Document type"
+            result.value.value mustEqual document.toString
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual TypeController.onPageLoad(answers.lrn, mode, documentIndex).url
-              action.visuallyHiddenText.get mustEqual "document type"
-              action.id mustEqual "change-type"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual TypeController.onPageLoad(answers.lrn, mode, documentIndex).url
+            action.visuallyHiddenText.get mustEqual "document type"
+            action.id mustEqual "change-type"
           }
-        }
       }
     }
 
@@ -104,26 +106,24 @@ class DocumentAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures
       }
 
       "must return Some(Row)" - {
-        "when previousDocumentType page is defined" in {
-          forAll(arbitrary[Document]) {
-            document =>
-              val answers = emptyUserAnswers.setValue(PreviousDocumentTypePage(documentIndex), document)
+        "when previousDocumentType page is defined" in
+          forAll(arbitrary[Document]) { document =>
+            val answers = emptyUserAnswers.setValue(PreviousDocumentTypePage(documentIndex), document)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.previousDocumentType.get
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.previousDocumentType.get
 
-              result.key.value mustEqual "Document type"
-              result.value.value mustEqual document.toString
+            result.key.value mustEqual "Document type"
+            result.value.value mustEqual document.toString
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual PreviousDocumentTypeController.onPageLoad(answers.lrn, mode, documentIndex).url
-              action.visuallyHiddenText.get mustEqual "document type"
-              action.id mustEqual "change-previous-document-type"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual PreviousDocumentTypeController.onPageLoad(answers.lrn, mode, documentIndex).url
+            action.visuallyHiddenText.get mustEqual "document type"
+            action.id mustEqual "change-previous-document-type"
           }
-        }
       }
     }
 
@@ -137,26 +137,24 @@ class DocumentAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures
       }
 
       "must return Some(Row)" - {
-        "when documentReferenceNumber page is defined" in {
-          forAll(nonEmptyString) {
-            reference =>
-              val answers = emptyUserAnswers.setValue(DocumentReferenceNumberPage(documentIndex), reference)
+        "when documentReferenceNumber page is defined" in
+          forAll(nonEmptyString) { reference =>
+            val answers = emptyUserAnswers.setValue(DocumentReferenceNumberPage(documentIndex), reference)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.documentReferenceNumber.get
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.documentReferenceNumber.get
 
-              result.key.value mustEqual "Reference number"
-              result.value.value mustEqual reference
+            result.key.value mustEqual "Reference number"
+            result.value.value mustEqual reference
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual DocumentReferenceNumberController.onPageLoad(answers.lrn, mode, documentIndex).url
-              action.visuallyHiddenText.get mustEqual "reference number"
-              action.id mustEqual "change-reference-number"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual DocumentReferenceNumberController.onPageLoad(answers.lrn, mode, documentIndex).url
+            action.visuallyHiddenText.get mustEqual "reference number"
+            action.id mustEqual "change-reference-number"
           }
-        }
       }
     }
 
@@ -200,26 +198,24 @@ class DocumentAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures
       }
 
       "must return Some(Row)" - {
-        "when LineItemNumberPage page is defined" in {
-          forAll(arbitrary[Int]) {
-            number =>
-              val answers = emptyUserAnswers.setValue(LineItemNumberPage(documentIndex), number)
+        "when LineItemNumberPage page is defined" in
+          forAll(arbitrary[Int]) { number =>
+            val answers = emptyUserAnswers.setValue(LineItemNumberPage(documentIndex), number)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.lineItemNumber.get
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.lineItemNumber.get
 
-              result.key.value mustEqual "Line item number"
-              result.value.value mustEqual number.toString
+            result.key.value mustEqual "Line item number"
+            result.value.value mustEqual number.toString
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual LineItemNumberController.onPageLoad(answers.lrn, mode, documentIndex).url
-              action.visuallyHiddenText.get mustEqual "line item number"
-              action.id mustEqual "change-line-item-number"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual LineItemNumberController.onPageLoad(answers.lrn, mode, documentIndex).url
+            action.visuallyHiddenText.get mustEqual "line item number"
+            action.id mustEqual "change-line-item-number"
           }
-        }
       }
     }
 
@@ -263,27 +259,26 @@ class DocumentAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures
       }
 
       "must return Some(Row)" - {
-        "when AdditionalInformationPage page is defined" in {
-          forAll(nonEmptyString) {
-            additionalInformation =>
-              val answers = emptyUserAnswers.setValue(AdditionalInformationPage(documentIndex), additionalInformation)
+        "when AdditionalInformationPage page is defined" in
+          forAll(nonEmptyString) { additionalInformation =>
+            val answers = emptyUserAnswers.setValue(AdditionalInformationPage(documentIndex), additionalInformation)
 
-              val helper = new DocumentAnswersHelper(answers, documentIndex)
-              val result = helper.additionalInformation.get
+            val helper = new DocumentAnswersHelper(answers, documentIndex)
+            val result = helper.additionalInformation.get
 
-              result.key.value mustEqual "Additional information"
-              result.value.value mustEqual additionalInformation
+            result.key.value mustEqual "Additional information"
+            result.value.value mustEqual additionalInformation
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual AdditionalInformationController.onPageLoad(answers.lrn, mode, documentIndex).url
-              action.visuallyHiddenText.get mustEqual "additional information"
-              action.id mustEqual "change-additional-information"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual AdditionalInformationController.onPageLoad(answers.lrn, mode, documentIndex).url
+            action.visuallyHiddenText.get mustEqual "additional information"
+            action.id mustEqual "change-additional-information"
           }
-        }
       }
     }
   }
+
 }

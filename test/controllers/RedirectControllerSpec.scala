@@ -34,7 +34,11 @@ import play.api.test.Helpers.*
 
 import scala.concurrent.Future
 
-class RedirectControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RedirectControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -70,35 +74,33 @@ class RedirectControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
 
       lazy val mandatoryPreviousRoute = routes.RedirectController.mandatoryPrevious(lrn).url
 
-      "must infer next index as consignment level and redirect" in {
-        forAll(arbitrary[Document]) {
-          document =>
-            beforeEach()
+      "must infer next index as consignment level and redirect" in
+        forAll(arbitrary[Document]) { document =>
+          beforeEach()
 
-            when(mockSessionRepository.set(any())(any()))
-              .thenReturn(Future.successful(true))
+          when(mockSessionRepository.set(any())(any()))
+            .thenReturn(Future.successful(true))
 
-            val userAnswers = emptyUserAnswers
-              .setValue(TypePage(Index(0)), document)
+          val userAnswers = emptyUserAnswers
+            .setValue(TypePage(Index(0)), document)
 
-            setExistingUserAnswers(userAnswers)
+          setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(GET, mandatoryPreviousRoute)
+          val request = FakeRequest(GET, mandatoryPreviousRoute)
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            status(result) mustEqual SEE_OTHER
+          status(result) mustEqual SEE_OTHER
 
-            val nextIndex = Index(1)
+          val nextIndex = Index(1)
 
-            redirectLocation(result).value mustEqual
-              controllers.document.routes.PreviousDocumentTypeController.onPageLoad(lrn, NormalMode, nextIndex).url
+          redirectLocation(result).value mustEqual
+            controllers.document.routes.PreviousDocumentTypeController.onPageLoad(lrn, NormalMode, nextIndex).url
 
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-            userAnswersCaptor.getValue.get(InferredAttachToAllItemsPage(nextIndex)).value mustEqual false
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+          userAnswersCaptor.getValue.get(InferredAttachToAllItemsPage(nextIndex)).value mustEqual false
         }
-      }
     }
 
     "declarationSummary" - {
@@ -119,4 +121,5 @@ class RedirectControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
       }
     }
   }
+
 }

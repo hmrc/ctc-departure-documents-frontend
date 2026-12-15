@@ -192,7 +192,9 @@ trait ModelGenerators {
     Gen.oneOf(TaskStatus.InProgress, TaskStatus.NotStarted, TaskStatus.CannotStartYet)
   }
 
-  implicit def arbitrarySelectableList[T <: Selectable](implicit arbitrary: Arbitrary[T]): Arbitrary[SelectableList[T]] = Arbitrary {
+  implicit def arbitrarySelectableList[T <: Selectable](
+      implicit arbitrary: Arbitrary[T]
+  ): Arbitrary[SelectableList[T]] = Arbitrary {
     for {
       values <- listWithMaxLength[T]()
     } yield SelectableList(values.distinctBy(_.value))
@@ -202,4 +204,5 @@ trait ModelGenerators {
     Arbitrary {
       Gen.oneOf(Locked, Unlocked, LockCheckFailure)
     }
+
 }

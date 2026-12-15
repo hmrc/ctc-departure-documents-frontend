@@ -35,14 +35,12 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
       val navigator         = navigatorProvider.apply(mode, index)
 
       "when answers complete" - {
-        "must redirect to check your answers for document" in {
-          forAll(arbitraryDocumentAnswers(emptyUserAnswers, index)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.document.routes.DocumentAnswersController.onPageLoad(lrn, index))
+        "must redirect to check your answers for document" in
+          forAll(arbitraryDocumentAnswers(emptyUserAnswers, index)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.document.routes.DocumentAnswersController.onPageLoad(lrn, index))
           }
-        }
       }
     }
 
@@ -53,15 +51,14 @@ class DocumentNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with 
       val navigator         = navigatorProvider.apply(mode, index)
 
       "when answers complete" - {
-        "must redirect to check your answers for document" in {
-          forAll(arbitraryDocumentAnswers(emptyUserAnswers, index)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.document.routes.DocumentAnswersController.onPageLoad(lrn, index))
+        "must redirect to check your answers for document" in
+          forAll(arbitraryDocumentAnswers(emptyUserAnswers, index)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.document.routes.DocumentAnswersController.onPageLoad(lrn, index))
           }
-        }
       }
     }
   }
+
 }

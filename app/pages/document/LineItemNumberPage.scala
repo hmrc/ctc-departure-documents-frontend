@@ -31,4 +31,5 @@ case class LineItemNumberPage(index: Index) extends QuestionPage[Int] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.LineItemNumberController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

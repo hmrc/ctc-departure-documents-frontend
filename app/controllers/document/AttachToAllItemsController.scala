@@ -35,21 +35,21 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AttachToAllItemsController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: DocumentNavigatorProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AttachToAllItemsView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: DocumentNavigatorProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AttachToAllItemsView
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("document.attachToAllItems")
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       if (ConsignmentLevelDocuments(request.userAnswers, documentIndex).cannotAddAnyMore) {
         redirect(mode, documentIndex, InferredAttachToAllItemsPage.apply, value = false)
       } else {
@@ -60,23 +60,23 @@ class AttachToAllItemsController @Inject() (
 
         Future.successful(Ok(view(preparedForm, lrn, mode, documentIndex)))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
           formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, documentIndex))),
           value => redirect(mode, documentIndex, AttachToAllItemsPage.apply, value)
         )
-  }
+    }
 
   private def redirect(
-    mode: Mode,
-    index: Index,
-    page: Index => QuestionPage[Boolean],
-    value: Boolean
+      mode: Mode,
+      index: Index,
+      page: Index => QuestionPage[Boolean],
+      value: Boolean
   )(implicit request: DataRequest[?]): Future[Result] = {
     val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
     page(index)
@@ -85,4 +85,5 @@ class AttachToAllItemsController @Inject() (
       .writeToSession(sessionRepository)
       .navigateWith(navigator)
   }
+
 }

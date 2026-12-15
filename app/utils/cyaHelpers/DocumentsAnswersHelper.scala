@@ -26,28 +26,30 @@ import play.api.mvc.Call
 import viewModels.ListItem
 
 class DocumentsAnswersHelper(
-  userAnswers: UserAnswers
+    userAnswers: UserAnswers
 )(implicit messages: Messages)
     extends AnswersHelper(userAnswers, NormalMode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(DocumentsSection) {
-      documentIndex =>
-        DocumentDomain.isMandatoryPrevious(documentIndex).apply(Nil).run(userAnswers).toOption.flatMap {
-          case ReaderSuccess(isMandatoryPrevious, pages) =>
-            val removeRoute: Option[Call] = if (isMandatoryPrevious) {
-              None
-            } else {
-              Some(routes.RemoveDocumentController.onPageLoad(lrn, documentIndex))
-            }
+    buildListItems(DocumentsSection) { documentIndex =>
+      DocumentDomain.isMandatoryPrevious(documentIndex).apply(Nil).run(userAnswers).toOption.flatMap {
+        case ReaderSuccess(isMandatoryPrevious, pages) =>
+          val removeRoute: Option[Call] = if (isMandatoryPrevious) {
+            None
+          } else {
+            Some(routes.RemoveDocumentController.onPageLoad(lrn, documentIndex))
+          }
 
-            buildListItem[DocumentDomain](
-              nameWhenComplete = _.asString,
-              nameWhenInProgress = (
-                userAnswers.get(TypePage(documentIndex)) orElse userAnswers.get(PreviousDocumentTypePage(documentIndex))
-              ).map(_.toString) orElse Some(messages("addAnotherDocument.defaultDocumentLabel", documentIndex.display)),
-              removeRoute = removeRoute
-            )(DocumentDomain.userAnswersReader(documentIndex).apply(pages))
-        }
+          buildListItem[DocumentDomain](
+            nameWhenComplete = _.asString,
+            nameWhenInProgress = userAnswers
+              .get(TypePage(documentIndex))
+              .orElse(userAnswers.get(PreviousDocumentTypePage(documentIndex)))
+              .map(_.toString)
+              .orElse(Some(messages("addAnotherDocument.defaultDocumentLabel", documentIndex.display))),
+            removeRoute = removeRoute
+          )(DocumentDomain.userAnswersReader(documentIndex).apply(pages))
+      }
     }
+
 }

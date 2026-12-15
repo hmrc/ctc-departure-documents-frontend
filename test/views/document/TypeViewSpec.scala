@@ -34,23 +34,25 @@ class TypeViewSpec extends InputSelectViewBehaviours[Document] {
   override def applyView(form: Form[Document]): HtmlFormat.Appendable =
     injector.instanceOf[TypeView].apply(form, lrn, values, NormalMode, documentIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[Document] = arbitraryDocument
+  override implicit val arbitraryT: Arbitrary[Document] = arbitraryDocument
 
   override val prefix: String = "document.type"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Documents")
+  behave.like(pageWithSectionCaption("Documents"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithContent("p", "You will be able to attach this document to the relevant item in your Items section.")
+  behave.like(
+    pageWithContent("p", "You will be able to attach this document to the relevant item in your Items section.")
+  )
 
-  behave like pageWithHint("Enter the document name or code.")
+  behave.like(pageWithHint("Enter the document name or code."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

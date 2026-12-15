@@ -34,24 +34,31 @@ class IntFormProviderSpec extends IntFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      generatedInt.toString
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        generatedInt.toString
+      )
     )
 
-    behave like intField(
-      form,
-      fieldName,
-      nonNumericError = FormError(fieldName, s"$prefix.error.nonNumeric"),
-      wholeNumberError = FormError(fieldName, s"$prefix.error.wholeNumber"),
-      negativeError = FormError(fieldName, s"$prefix.error.negative", Seq(0))
+    behave.like(
+      intField(
+        form,
+        fieldName,
+        nonNumericError = FormError(fieldName, s"$prefix.error.nonNumeric"),
+        wholeNumberError = FormError(fieldName, s"$prefix.error.wholeNumber"),
+        negativeError = FormError(fieldName, s"$prefix.error.negative", Seq(0))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
   }
+
 }

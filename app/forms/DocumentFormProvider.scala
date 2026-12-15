@@ -27,11 +27,11 @@ import javax.inject.Inject
 class DocumentFormProvider @Inject() extends Mappings {
 
   def apply(
-    prefix: String,
-    selectableList: SelectableList[Document],
-    consignmentLevelDocuments: ConsignmentLevelDocuments,
-    attachedToAllItems: Boolean,
-    args: Any*
+      prefix: String,
+      selectableList: SelectableList[Document],
+      consignmentLevelDocuments: ConsignmentLevelDocuments,
+      attachedToAllItems: Boolean,
+      args: Any*
   )(implicit config: FrontendAppConfig): Form[Document] =
     Form(
       "document" -> selectable[Document](selectableList, s"$prefix.error.required", args)
@@ -39,4 +39,5 @@ class DocumentFormProvider @Inject() extends Mappings {
           maxLimit(consignmentLevelDocuments, attachedToAllItems, s"$prefix.error.maxLimitReached")
         )
     )
+
 }

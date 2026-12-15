@@ -25,7 +25,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import play.api.data.FormError
 
-class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures with StringFieldBehaviours with Generators {
+class DocumentFormProviderSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with StringFieldBehaviours
+    with Generators {
 
   private val prefix             = Gen.alphaNumStr.sample.value
   private val requiredKey        = s"$prefix.error.required"
@@ -40,22 +44,27 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
 
   private val attachedToAllItems = arbitrary[Boolean].sample.value
 
-  private val form = new DocumentFormProvider()(prefix, selectableList, consignmentLevelDocuments, attachedToAllItems, arg)
+  private val form =
+    new DocumentFormProvider()(prefix, selectableList, consignmentLevelDocuments, attachedToAllItems, arg)
 
   ".value" - {
 
     val fieldName = "document"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      nonEmptyString
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        nonEmptyString
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey, Seq(arg))
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey, Seq(arg))
+      )
     )
 
     "not bind if value does not exist in the list" in {
@@ -76,9 +85,9 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
         val document2                 = arbitrary[Document](arbitraryPreviousDocument).sample.value
         val documents                 = SelectableList(Seq(document1, document2))
         val consignmentLevelDocuments = ConsignmentLevelDocuments(frontendAppConfig.maxPreviousDocuments, 0, 0, 0)
-        val form                      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, true, arg)
-        val boundForm                 = form.bind(Map(fieldName -> document2.toString))
-        val field                     = boundForm(fieldName)
+        val form      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, true, arg)
+        val boundForm = form.bind(Map(fieldName -> document2.toString))
+        val field     = boundForm(fieldName)
         field.errors must contain(FormError(fieldName, maxLimitReachedKey))
       }
 
@@ -87,9 +96,9 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
         val document2                 = arbitrary[Document](arbitrarySupportDocument).sample.value
         val documents                 = SelectableList(Seq(document1, document2))
         val consignmentLevelDocuments = ConsignmentLevelDocuments(0, frontendAppConfig.maxSupportingDocuments, 0, 0)
-        val form                      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, true, arg)
-        val boundForm                 = form.bind(Map(fieldName -> document2.toString))
-        val field                     = boundForm(fieldName)
+        val form      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, true, arg)
+        val boundForm = form.bind(Map(fieldName -> document2.toString))
+        val field     = boundForm(fieldName)
         field.errors must contain(FormError(fieldName, maxLimitReachedKey))
       }
 
@@ -98,9 +107,9 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
         val document2                 = arbitrary[Document](arbitraryTransportDocument).sample.value
         val documents                 = SelectableList(Seq(document1, document2))
         val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, frontendAppConfig.maxTransportDocuments, 0)
-        val form                      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, true, arg)
-        val boundForm                 = form.bind(Map(fieldName -> document2.toString))
-        val field                     = boundForm(fieldName)
+        val form      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, true, arg)
+        val boundForm = form.bind(Map(fieldName -> document2.toString))
+        val field     = boundForm(fieldName)
         field.errors must contain(FormError(fieldName, maxLimitReachedKey))
       }
 
@@ -109,9 +118,9 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
         val document2                 = arbitrary[Document](arbitraryPreviousExportDocument).sample.value
         val documents                 = SelectableList(Seq(document1, document2))
         val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, 0, frontendAppConfig.maxPreviousExportDocuments)
-        val form                      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, true, arg)
-        val boundForm                 = form.bind(Map(fieldName -> document2.toString))
-        val field                     = boundForm(fieldName)
+        val form      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, true, arg)
+        val boundForm = form.bind(Map(fieldName -> document2.toString))
+        val field     = boundForm(fieldName)
         field.errors must contain(FormError(fieldName, maxLimitReachedKey))
       }
     }
@@ -122,9 +131,9 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
         val document2                 = arbitrary[Document](arbitraryPreviousDocument).sample.value
         val documents                 = SelectableList(Seq(document1, document2))
         val consignmentLevelDocuments = ConsignmentLevelDocuments(frontendAppConfig.maxPreviousDocuments, 0, 0, 0)
-        val form                      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, false, arg)
-        val boundForm                 = form.bind(Map(fieldName -> document2.toString))
-        val field                     = boundForm(fieldName)
+        val form      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, false, arg)
+        val boundForm = form.bind(Map(fieldName -> document2.toString))
+        val field     = boundForm(fieldName)
         field.errors must be(empty)
       }
 
@@ -133,9 +142,9 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
         val document2                 = arbitrary[Document](arbitrarySupportDocument).sample.value
         val documents                 = SelectableList(Seq(document1, document2))
         val consignmentLevelDocuments = ConsignmentLevelDocuments(0, frontendAppConfig.maxSupportingDocuments, 0, 0)
-        val form                      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, false, arg)
-        val boundForm                 = form.bind(Map(fieldName -> document2.toString))
-        val field                     = boundForm(fieldName)
+        val form      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, false, arg)
+        val boundForm = form.bind(Map(fieldName -> document2.toString))
+        val field     = boundForm(fieldName)
         field.errors must be(empty)
       }
 
@@ -144,9 +153,9 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
         val document2                 = arbitrary[Document](arbitraryTransportDocument).sample.value
         val documents                 = SelectableList(Seq(document1, document2))
         val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, frontendAppConfig.maxTransportDocuments, 0)
-        val form                      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, false, arg)
-        val boundForm                 = form.bind(Map(fieldName -> document2.toString))
-        val field                     = boundForm(fieldName)
+        val form      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, false, arg)
+        val boundForm = form.bind(Map(fieldName -> document2.toString))
+        val field     = boundForm(fieldName)
         field.errors must be(empty)
       }
 
@@ -155,11 +164,12 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
         val document2                 = arbitrary[Document](arbitraryPreviousExportDocument).sample.value
         val documents                 = SelectableList(Seq(document1, document2))
         val consignmentLevelDocuments = ConsignmentLevelDocuments(0, 0, 0, frontendAppConfig.maxPreviousExportDocuments)
-        val form                      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, false, arg)
-        val boundForm                 = form.bind(Map(fieldName -> document2.toString))
-        val field                     = boundForm(fieldName)
+        val form      = new DocumentFormProvider()(prefix, documents, consignmentLevelDocuments, false, arg)
+        val boundForm = form.bind(Map(fieldName -> document2.toString))
+        val field     = boundForm(fieldName)
         field.errors must be(empty)
       }
     }
   }
+
 }

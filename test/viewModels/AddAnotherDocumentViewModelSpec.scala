@@ -23,7 +23,11 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewModels.AddAnotherDocumentViewModel.AddAnotherDocumentViewModelProvider
 
-class AddAnotherDocumentViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherDocumentViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
@@ -41,20 +45,19 @@ class AddAnotherDocumentViewModelSpec extends SpecBase with AppWithDefaultMockFi
     "when there are multiple documents" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      forAll(Gen.choose(2, 3)) {
-        numberOfDocuments =>
-          val userAnswers = (0 until numberOfDocuments).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryDocumentAnswers(acc, Index(i)).sample.value
-          }
+      forAll(Gen.choose(2, 3)) { numberOfDocuments =>
+        val userAnswers = (0 until numberOfDocuments).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitraryDocumentAnswers(acc, Index(i)).sample.value
+        }
 
-          val result = new AddAnotherDocumentViewModelProvider()(userAnswers)
-          result.count mustEqual numberOfDocuments
-          result.title mustEqual s"You have added ${formatter.format(numberOfDocuments)} documents"
-          result.heading mustEqual s"You have added ${formatter.format(numberOfDocuments)} documents"
-          result.legend mustEqual "Do you want to add another document?"
-          result.maxLimitLabel mustEqual "You cannot attach any more documents to all items. You can still add documents and attach them to individual items."
+        val result = new AddAnotherDocumentViewModelProvider()(userAnswers)
+        result.count mustEqual numberOfDocuments
+        result.title mustEqual s"You have added ${formatter.format(numberOfDocuments)} documents"
+        result.heading mustEqual s"You have added ${formatter.format(numberOfDocuments)} documents"
+        result.legend mustEqual "Do you want to add another document?"
+        result.maxLimitLabel mustEqual "You cannot attach any more documents to all items. You can still add documents and attach them to individual items."
       }
     }
   }
+
 }

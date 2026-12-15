@@ -62,4 +62,5 @@ class SessionRepositorySpec extends SpecBase with AppWithDefaultMockFixtures {
       verify(mockCacheConnector).post(eqTo(userAnswers))(any())
     }
   }
+
 }

@@ -32,4 +32,5 @@ class BigDecimalFormProvider @Inject() extends Mappings {
         s"$prefix.error.invalidValue"
       )
     )
+
 }

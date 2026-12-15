@@ -36,14 +36,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DocumentReferenceNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: DocumentNavigatorProvider,
-  formProvider: DocumentReferenceNumberFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: DocumentReferenceNumberView,
-  viewModelProvider: DocumentReferenceNumberViewModelProvider
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: DocumentNavigatorProvider,
+    formProvider: DocumentReferenceNumberFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: DocumentReferenceNumberView,
+    viewModelProvider: DocumentReferenceNumberViewModelProvider
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -51,18 +51,18 @@ class DocumentReferenceNumberController @Inject() (
   private def form(viewModel: DocumentReferenceNumberViewModel): Form[String] =
     formProvider("document.documentReferenceNumber", viewModel.otherReferenceNumbers)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val viewModel = viewModelProvider.apply(request.userAnswers, documentIndex)
       val preparedForm = request.userAnswers.get(DocumentReferenceNumberPage(documentIndex)) match {
         case None        => form(viewModel)
         case Some(value) => form(viewModel).fill(value)
       }
       Ok(view(preparedForm, lrn, mode, documentIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider.apply(request.userAnswers, documentIndex)
       form(viewModel)
         .bindFromRequest()
@@ -78,5 +78,6 @@ class DocumentReferenceNumberController @Inject() (
               .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

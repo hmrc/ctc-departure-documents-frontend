@@ -30,4 +30,5 @@ case class PreviousDocumentTypePage(documentIndex: Index) extends DocumentTypePa
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.PreviousDocumentTypeController.onPageLoad(userAnswers.lrn, mode, documentIndex))
+
 }

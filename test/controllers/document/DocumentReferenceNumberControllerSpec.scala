@@ -42,13 +42,16 @@ class DocumentReferenceNumberControllerSpec extends SpecBase with AppWithDefault
 
   private val otherReferenceNumbers = listWithMaxLength[String]()(Arbitrary(nonEmptyString)).sample.value
 
-  private lazy val formProvider                 = new DocumentReferenceNumberFormProvider()
-  private lazy val form                         = formProvider("document.documentReferenceNumber", otherReferenceNumbers)
-  private val mode                              = NormalMode
-  private val validAnswer                       = "testString123"
-  private lazy val documentReferenceNumberRoute = routes.DocumentReferenceNumberController.onPageLoad(lrn, mode, documentIndex).url
+  private lazy val formProvider = new DocumentReferenceNumberFormProvider()
+  private lazy val form         = formProvider("document.documentReferenceNumber", otherReferenceNumbers)
+  private val mode              = NormalMode
+  private val validAnswer       = "testString123"
 
-  private val mockViewModelProvider: DocumentReferenceNumberViewModelProvider = mock[DocumentReferenceNumberViewModelProvider]
+  private lazy val documentReferenceNumberRoute =
+    routes.DocumentReferenceNumberController.onPageLoad(lrn, mode, documentIndex).url
+
+  private val mockViewModelProvider: DocumentReferenceNumberViewModelProvider =
+    mock[DocumentReferenceNumberViewModelProvider]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -103,7 +106,7 @@ class DocumentReferenceNumberControllerSpec extends SpecBase with AppWithDefault
       "and UUID not populated" in {
         setExistingUserAnswers(emptyUserAnswers)
 
-        when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
         val request = FakeRequest(POST, documentReferenceNumberRoute)
           .withFormUrlEncodedBody(("value", validAnswer))
@@ -126,7 +129,7 @@ class DocumentReferenceNumberControllerSpec extends SpecBase with AppWithDefault
         val userAnswers = emptyUserAnswers.setValue(DocumentUuidPage(documentIndex), uuid)
         setExistingUserAnswers(userAnswers)
 
-        when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+        when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
         val request = FakeRequest(POST, documentReferenceNumberRoute)
           .withFormUrlEncodedBody(("value", validAnswer))
@@ -209,4 +212,5 @@ class DocumentReferenceNumberControllerSpec extends SpecBase with AppWithDefault
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

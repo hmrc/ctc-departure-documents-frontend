@@ -76,4 +76,5 @@ class TypePageSpec extends PageBehaviours {
       }
     }
   }
+
 }

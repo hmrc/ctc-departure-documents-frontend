@@ -26,9 +26,7 @@ trait UserAnswersEntryGenerators {
   self: Generators =>
 
   def generateAnswer: PartialFunction[Gettable[?], Gen[JsValue]] =
-    generateExternalAnswer orElse
-      generateDocumentsAnswer orElse
-      generateDocumentAnswer
+    generateExternalAnswer.orElse(generateDocumentsAnswer).orElse(generateDocumentAnswer)
 
   private def generateExternalAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.external._
@@ -40,9 +38,7 @@ trait UserAnswersEntryGenerators {
 
   private def generateDocumentsAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages._
-    {
-      case AddDocumentsYesNoPage => arbitrary[Boolean].map(JsBoolean)
-    }
+    { case AddDocumentsYesNoPage => arbitrary[Boolean].map(JsBoolean) }
   }
 
   private def generateDocumentAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -58,4 +54,5 @@ trait UserAnswersEntryGenerators {
       case AdditionalInformationPage(_)         => nonEmptyString.map(JsString.apply)
     }
   }
+
 }

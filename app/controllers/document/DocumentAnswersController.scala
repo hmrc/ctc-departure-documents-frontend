@@ -27,11 +27,11 @@ import views.html.document.DocumentAnswersView
 import javax.inject.Inject
 
 class DocumentAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: DocumentAnswersView,
-  viewModelProvider: DocumentAnswersViewModelProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: DocumentAnswersView,
+    viewModelProvider: DocumentAnswersViewModelProvider
 ) extends FrontendBaseController
     with I18nSupport {
 
@@ -41,7 +41,7 @@ class DocumentAnswersController @Inject() (
       Ok(view(lrn, documentIndex, sections))
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, documentIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    _ => Redirect(controllers.routes.AddAnotherDocumentController.onPageLoad(lrn))
-  }
+  def onSubmit(lrn: LocalReferenceNumber, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn)(_ => Redirect(controllers.routes.AddAnotherDocumentController.onPageLoad(lrn)))
+
 }
